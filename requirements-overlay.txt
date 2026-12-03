@@ -1,0 +1,2 @@
+# Optional. The original Tkinter app works without this dependency.
+PySide6-Essentials>=6.8,<7

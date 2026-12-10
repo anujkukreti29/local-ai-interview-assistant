@@ -21,7 +21,7 @@ class PreferenceTests(unittest.TestCase):
         self.assertEqual(result['opacity'], .88)
         self.assertEqual(result['width'], 820)
         self.assertEqual(result['font_size'], 18)
-        self.assertFalse(result['capture_privacy'])
+        self.assertTrue(result['capture_privacy'])
 
     def test_apostrophe_backchannels(self):
         for phrase in ("That's good", "That's great!", "Yeah, that's good, keep going",
@@ -148,6 +148,21 @@ class AppIntegrationTests(unittest.TestCase):
         self.assertEqual(app.question_queue.get_nowait()[1], 'Explain a stack')
         self.assertTrue(app.question_queue.empty())
 
+    def test_practice_review_opt_in_and_clear(self):
+        app = self.app
+        self.assertFalse(app.practice_enabled)
+        app.events.put(('practice_request', (app.requests.current, 'Synthetic', 'Synthetic context', 'technical')))
+        self.drain()
+        self.assertEqual(app.practice_data, {})
+        app.show_practice_review()
+        app.events.put(('practice_request', (app.requests.current, 'Synthetic', 'Synthetic context', 'technical')))
+        self.drain()
+        self.assertEqual(app.practice_data['question'], 'Synthetic')
+        app.practice_window.event_generate('<<unused>>')
+        app.practice_window.tk.call(app.practice_window.protocol('WM_DELETE_WINDOW'))
+        self.assertFalse(app.practice_enabled)
+        self.assertEqual(app.practice_data, {})
+
     def test_audio_intent_protects_answer_and_bounds_candidates(self):
         app = self.app
         app._enqueue_question('Explain polymorphism.')
@@ -209,7 +224,8 @@ class AppIntegrationTests(unittest.TestCase):
 
     def test_retry_reuses_whisper(self):
         app = self.app
-        app.transcriber = object()
+        from types import SimpleNamespace
+        app.transcriber = SimpleNamespace(vocabulary='')
         with patch.object(app.ollama, 'is_available', return_value=True), \
                 patch.object(app.ollama, 'warmup'), patch('app.LocalTranscriber') as whisper:
             app._warmup()
@@ -289,6 +305,87 @@ class QtTests(unittest.TestCase):
             self.state['visible'] = True
             w.update_state(self.state)
             self.assertTrue(w.isVisible())
+
+    def test_pass_through_recovery_and_capture_visibility(self):
+        from PySide6.QtCore import Qt
+        w = self.window
+        w.set_pass_through(True)
+        self.qt.processEvents()
+        self.assertTrue(w.pass_through)
+        self.assertTrue(w.windowFlags() & Qt.WindowType.WindowTransparentForInput)
+        self.assertTrue(w.windowFlags() & Qt.WindowType.WindowDoesNotAcceptFocus)
+        self.assertTrue(w.pass_toolbar.isVisible())
+        self.assertTrue(w.settings['capture_privacy'])
+        self.assertTrue(w.settings['always_on_top'])
+        w.change_setting('capture_privacy', False)
+        self.assertTrue(w.settings['capture_privacy'])
+        w.minimize_overlay()
+        self.qt.processEvents()
+        self.assertFalse(w.pass_toolbar.isVisible())
+        self.state['restore_serial'] = 1
+        w.update_state(self.state)
+        self.qt.processEvents()
+        self.assertTrue(w.pass_toolbar.isVisible())
+        self.state['interactive_serial'] = 1
+        w.update_state(self.state)
+        self.assertFalse(w.pass_through)
+        self.assertFalse(w.windowFlags() & Qt.WindowType.WindowTransparentForInput)
+        self.assertFalse(w.pass_toolbar.isVisible())
+
+    @unittest.skipUnless(sys.platform == 'win32', 'Windows hit testing')
+    def test_native_pass_through_hit_target(self):
+        import ctypes
+        from ctypes import wintypes
+        from PySide6.QtWidgets import QWidget
+        from PySide6.QtCore import QPoint
+        user = ctypes.WinDLL('user32', use_last_error=True)
+        user.WindowFromPoint.argtypes = [wintypes.POINT]
+        user.WindowFromPoint.restype = wintypes.HWND
+        user.GetAncestor.argtypes = [wintypes.HWND, wintypes.UINT]
+        user.GetAncestor.restype = wintypes.HWND
+        below = QWidget()
+        below.setGeometry(self.window.geometry())
+        below.show()
+        self.window.raise_()
+        self.qt.processEvents()
+        point = self.window.answer.mapToGlobal(QPoint(40, 40))
+        def target():
+            handle = user.WindowFromPoint(wintypes.POINT(point.x(), point.y()))
+            return user.GetAncestor(handle, 2)
+        try:
+            self.assertEqual(target(), int(self.window.winId()))
+            self.window.set_pass_through(True)
+            self.qt.processEvents()
+            self.assertEqual(target(), int(below.winId()))
+            self.window.set_pass_through(False)
+            self.qt.processEvents()
+            self.assertEqual(target(), int(self.window.winId()))
+        finally:
+            below.hide()
+            below.deleteLater()
+
+    @unittest.skipUnless(sys.platform == 'win32', 'Windows capture affinity')
+    def test_privacy_stays_enabled_across_mouse_modes(self):
+        import ctypes
+        from ctypes import wintypes
+        user = ctypes.WinDLL('user32', use_last_error=True)
+        user.GetWindowDisplayAffinity.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.DWORD)]
+        user.GetWindowDisplayAffinity.restype = wintypes.BOOL
+        w = self.window
+        for mode in (False, True, False, True):
+            w.set_pass_through(mode)
+            w.apply_privacy()
+            self.qt.processEvents()
+            windows = [w] + ([w.pass_toolbar] if mode else [])
+            for window in windows:
+                value = wintypes.DWORD()
+                self.assertTrue(user.GetWindowDisplayAffinity(int(window.winId()), ctypes.byref(value)))
+                self.assertEqual(value.value, 0x11)
+            self.assertTrue(w.isVisible())
+
+    def test_startup_preference_is_independent_of_visibility(self):
+        self.assertTrue(preferences({'enabled': False})['auto_start'])
+        self.assertFalse(preferences({'auto_start': False})['auto_start'])
 
     def test_stationary_stream_and_optional_follow(self):
         w = self.window

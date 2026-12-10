@@ -21,6 +21,8 @@ class CaptureSettings:
     partial_interval_seconds: float = 1.25
     partial_window_seconds: float = 4.5
     pre_roll_ms: int = 180
+    # WASAPI's default device-period buffer is too small for occasional Python stalls.
+    buffer_seconds: float = 0.5
 
 
 class AudioStreamCapture:
@@ -39,12 +41,15 @@ class AudioStreamCapture:
         on_speech_start: Optional[Callable[[int], None]] = None,
         on_status: Optional[Callable[[str], None]] = None,
         on_metrics: Optional[Callable[[dict[str, float]], None]] = None,
+        on_discontinuity: Optional[Callable[[], None]] = None,
     ):
         self.settings = settings
         self.on_audio = on_audio
         self.on_speech_start = on_speech_start or (lambda _utterance_id: None)
         self.on_status = on_status or (lambda _status: None)
         self.on_metrics = on_metrics or (lambda _metrics: None)
+        self.on_discontinuity = on_discontinuity or (lambda: None)
+        self.metrics = {}
 
         self._stop = threading.Event()
         self._thread: Optional[threading.Thread] = None
@@ -125,11 +130,40 @@ class AudioStreamCapture:
             total_samples = 0
             samples_since_partial = 0
             speech_started_at = last_speech_at = time.perf_counter()
+            damaged = False
+            self.metrics = dict(audio_discontinuities=0, audio_frames=0,
+                                audio_damaged_utterances=0, audio_max_read_seconds=0)
+            last_metrics = time.perf_counter()
 
-            with source.recorder(samplerate=s.sample_rate) as recorder:
+            with source.recorder(samplerate=s.sample_rate,
+                                 blocksize=max(frames_per_chunk, int(s.sample_rate * s.buffer_seconds))) as recorder:
+                # Observe native flags without filtering SoundCard warnings or changing its data.
+                # This small adapter is specific to SoundCard's Windows WASAPI backend.
+                capture_buffer = getattr(recorder, '_capture_buffer', None)
+                if callable(capture_buffer):
+                    def monitored_buffer():
+                        data, frames, flags = capture_buffer()
+                        if flags & 1 and not getattr(recorder, '_is_first_frame', False):
+                            self.metrics['audio_discontinuities'] += 1
+                        return data, frames, flags
+                    recorder._capture_buffer = monitored_buffer
+                self.metrics['audio_gap_monitor_available'] = int(callable(capture_buffer))
+                self.metrics['audio_buffer_seconds'] = s.buffer_seconds
                 while not self._stop.is_set():
+                    before = self.metrics['audio_discontinuities']
+                    read_started = time.perf_counter()
                     data = recorder.record(numframes=frames_per_chunk)
                     mono = self._mono(data)
+                    self.metrics['audio_frames'] += len(mono)
+                    self.metrics['audio_max_read_seconds'] = max(self.metrics['audio_max_read_seconds'], time.perf_counter() - read_started)
+                    gap = self.metrics['audio_discontinuities'] > before
+                    if gap:
+                        damaged = True
+                        self.on_discontinuity()
+                        self.on_status('Audio gap detected. Repeat or type the question.')
+                    if time.perf_counter() - last_metrics >= 1 or gap:
+                        self.on_metrics(dict(self.metrics))
+                        last_metrics = time.perf_counter()
 
                     rms = float(
                         np.sqrt(np.mean(np.square(mono)) + 1e-12)
@@ -142,6 +176,7 @@ class AudioStreamCapture:
                     if speaking:
                         last_speech_at = time.perf_counter()
                         if not active:
+                            damaged = gap
                             speech_started_at = last_speech_at
                             active = True
                             self.is_speaking = True
@@ -206,7 +241,11 @@ class AudioStreamCapture:
                         samples_since_partial = 0
                         pre_roll.clear()
 
-                        if len(full_audio) >= min_samples:
+                        if damaged:
+                            self.metrics['audio_damaged_utterances'] += 1
+                            self.on_metrics(dict(self.metrics))
+                            self.on_audio(np.array([], dtype=np.float32), True, utterance_id)
+                        elif len(full_audio) >= min_samples:
                             self.on_audio(full_audio, True, utterance_id)
                         else:
                             # A short trigger may have cancelled the previous
@@ -218,4 +257,6 @@ class AudioStreamCapture:
 
         except Exception as exc:
             self.is_speaking = False
-            self.on_status(f"Audio error: {exc}")
+            self.on_status(f"Audio error: {type(exc).__name__}: {exc}")
+        finally:
+            self.on_metrics(dict(self.metrics))

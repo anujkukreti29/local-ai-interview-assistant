@@ -109,8 +109,8 @@ class OverlayBridge:
         self.threads = []
 
 
-DEFAULTS = dict(enabled=False, opacity=0.88, width=820, height=540,
-                x=80, y=80, font_size=16, always_on_top=True, capture_privacy=False,
+DEFAULTS = dict(auto_start=True, enabled=False, opacity=0.88, width=820, height=540,
+                x=80, y=80, font_size=16, always_on_top=True, capture_privacy=True,
                 show_question=True, compact_mode=False)
 
 
@@ -119,7 +119,7 @@ def preferences(values):
     result = dict(DEFAULTS)
     if not isinstance(values, dict):
         return result
-    for key in ('enabled', 'always_on_top', 'capture_privacy', 'show_question', 'compact_mode'):
+    for key in ('auto_start', 'enabled', 'always_on_top', 'show_question', 'compact_mode'):
         if isinstance(values.get(key), bool):
             result[key] = values[key]
     for key, low, high in (('opacity', .35, 1), ('width', 360, 2400),

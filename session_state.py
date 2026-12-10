@@ -3,6 +3,20 @@ from __future__ import annotations
 
 import threading
 import math
+import re
+
+
+def turn_state(question, facts, entity, previous=None):
+    """Compact topic metadata; callers retain at most four RAM-only turns."""
+    text = question + '\n' + facts
+    return {
+        'active_entity': entity,
+        'topic_changed': bool(previous and previous.get('active_entity') != entity),
+        'referenced_files': list(dict.fromkeys(re.findall(r'[\w./\\-]+\.(?:py|cpp|md|txt|json|csv|sql)', text)))[:12],
+        'recent_technologies': list(dict.fromkeys(re.findall(r'(?:Tools|Technologies|Tech):\s*([^\n]+)', facts, re.I)))[:6],
+        'current_task': question[:300],
+        'named_entities': [entity] if entity else [],
+    }
 
 
 class RequestEpoch:

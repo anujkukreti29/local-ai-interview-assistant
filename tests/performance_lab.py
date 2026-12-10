@@ -92,9 +92,7 @@ def benchmark(args):
     from app import InterviewAssistantApp
     from prompting import build_messages
     if args.baseline_styles:
-        import prompting
-        styles = json.loads(args.baseline_styles.read_text(encoding='utf-8'))
-        prompting._style_rules = lambda category: styles.get(category, styles['technical'])
+        raise ValueError('Style-only baselines are incompatible with structured prompts; use architecture_model_lab --baseline.')
     rows = []
     original_popen = subprocess.Popen
     def probe_popen(command, **kwargs):
@@ -150,6 +148,7 @@ def benchmark(args):
             answer = app._answer_text.strip()
             row = dict(label=label, iteration=iteration, category=category,
                        first_token=metrics.get('first_token_seconds'),
+                       first_sentence=metrics.get('first_sentence_seconds'),
                        first_visible=painted.get(ident[0], started) - started if ident[0] in painted else None,
                        exposure=dict(exposure), complete=done-started,
                        backend_cpu_seconds=time.process_time()-cpu,

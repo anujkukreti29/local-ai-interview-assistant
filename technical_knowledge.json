@@ -1,0 +1,180 @@
+{
+  "provenance": "Original concise factual notes written for this application, not copied source passages or interview answers. Source links support review; no source code or documentation is redistributed. Notes may be used under CC0-1.0. Sources retain their own licenses. Reviewed 2026-12-09. Runtime never fetches URLs.",
+  "cards": [
+    {
+      "id": "cpp-lifetime",
+      "terms": [
+        "c++",
+        "reference",
+        "references",
+        "dangling",
+        "lifetime"
+      ],
+      "source": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#f43-never-directly-or-indirectly-return-a-pointer-or-a-reference-to-a-local-object",
+      "text": "A reference is non-owning. After its referent's lifetime ends, accessing that object through it is invalid. Returning a reference to a local object dangles; return a value or an owning smart pointer instead. Some temporary-binding lifetime extensions have specific language rules, not a general lifetime guarantee."
+    },
+    {
+      "id": "python-generators",
+      "terms": [
+        "generator",
+        "generators",
+        "yield"
+      ],
+      "source": "https://docs.python.org/3/reference/expressions.html#yield-expressions",
+      "text": "Yield suspends execution while preserving the generator's frame, local bindings and execution position. next resumes it until the next yield or termination. Values are produced lazily; return terminates iteration. A generator is normally single-pass and may retain referenced objects while suspended."
+    },
+    {
+      "id": "search",
+      "terms": [
+        "binary search",
+        "bisect",
+        "sorted",
+        "duplicate keys"
+      ],
+      "source": "https://docs.python.org/3/library/bisect.html",
+      "text": "Binary search requires a sorted sequence or monotonic predicate. Lower and upper bounds select insertion positions before or after equal keys. Random-access arrays permit logarithmic search time; inserting into a list still shifts elements and is linear. Ordering and equality semantics must be consistent with the search."
+    },
+    {
+      "id": "oop",
+      "terms": [
+        "inheritance",
+        "composition",
+        "substitution",
+        "liskov",
+        "polymorphism"
+      ],
+      "source": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#c120-use-class-hierarchies-to-represent-concepts-with-inherent-hierarchical-structure-only",
+      "text": "Inheritance promises substitutability of behavior, not just matching method signatures. Derived behavior must preserve the base contract. Composition delegates to another object without claiming an is-a relationship; wrappers can change policy with less coupling. Neither approach eliminates the need to define invariants and test contracts."
+    },
+    {
+      "id": "isolation",
+      "terms": [
+        "read committed",
+        "repeatable read",
+        "serializable",
+        "isolation",
+        "dirty read",
+        "transactions"
+      ],
+      "source": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "text": "READ COMMITTED excludes dirty reads but permits nonrepeatable reads. PostgreSQL gives each statement a fresh snapshot. Its REPEATABLE READ uses a transaction snapshot, yet serialization anomalies remain possible. SERIALIZABLE excludes those anomalies but applications must retry serialization failures. Isolation details differ across database systems."
+    },
+    {
+      "id": "indexes",
+      "terms": [
+        "index",
+        "indexes",
+        "indexing",
+        "query plan"
+      ],
+      "source": "https://www.postgresql.org/docs/current/indexes.html",
+      "text": "Indexes trade storage and write maintenance for faster access to selected rows. Low selectivity or large result sets may favor a scan. Composite index usefulness depends on key order, operators and query predicates. Measure actual plans and representative workloads; an index is not a universal speedup."
+    },
+    {
+      "id": "memory",
+      "terms": [
+        "page fault",
+        "page faults",
+        "virtual memory",
+        "copy-on-write",
+        "paging"
+      ],
+      "source": "https://www.kernel.org/doc/html/latest/admin-guide/mm/concepts.html",
+      "text": "A page fault requests kernel handling of a virtual-memory access. Demand-zero faults allocate zero-filled memory. Copy-on-write faults instead copy existing contents into a private page; they do not zero the data. Already resident data can also be mapped without disk IO. Minor faults need no IO; major faults need IO. Invalid accesses can fail."
+    },
+    {
+      "id": "tcp",
+      "terms": [
+        "tcp",
+        "byte stream",
+        "message boundaries",
+        "partial reads"
+      ],
+      "source": "https://www.rfc-editor.org/rfc/rfc9293.html",
+      "text": "TCP delivers an ordered byte stream, not application messages. Writes can be split or combined across reads; protocols need lengths, delimiters or another framing scheme and must handle partial reads. Reliability within a connection does not guarantee that a remote application committed an operation."
+    },
+    {
+      "id": "docker",
+      "terms": [
+        "docker",
+        "container",
+        "containers",
+        "image"
+      ],
+      "source": "https://docs.docker.com/build/building/best-practices/",
+      "text": "An image packages userspace, not a separate host kernel. Pinning base-image digests and dependencies reduces environment drift. Mutable tags, external services, clocks, random seeds and host differences can still affect results. Reproducibility also requires controlling inputs and external state; a container alone does not guarantee determinism."
+    },
+    {
+      "id": "git",
+      "terms": [
+        "git",
+        "revert",
+        "reset"
+      ],
+      "source": "https://git-scm.com/docs/git-revert",
+      "text": "Revert records a new commit that reverses selected changes, preserving history. Reset moves the current branch reference; its mode controls index and working-tree changes. Rewriting published history affects collaborators. Reverting a merge needs a chosen mainline and can affect later merge behavior."
+    },
+    {
+      "id": "ml-leakage",
+      "terms": [
+        "leakage",
+        "preprocessing",
+        "train test",
+        "training data",
+        "cross-validation"
+      ],
+      "source": "https://scikit-learn.org/stable/common_pitfalls.html",
+      "text": "Leakage uses information unavailable at prediction time, including test-set statistics. Split before fitting preprocessing or feature selection; fit each transform only on the training fold. Pipelines help enforce this. Time-ordered and grouped observations require appropriate splitting to avoid future or same-entity leakage."
+    },
+    {
+      "id": "testing",
+      "terms": [
+        "unit test",
+        "unit tests",
+        "concurrency",
+        "race",
+        "deadlock",
+        "debug",
+        "debugging",
+        "intermittent"
+      ],
+      "source": "https://docs.python.org/3/library/threading.html",
+      "text": "Thread safety of one operation does not make a sequence atomic or prevent cyclic waits. Shared state requires an explicit synchronization protocol. Tests exercise finite schedules; passing tests do not prove absence of races. Reproduction, event ordering traces, controlled synchronization and integration tests help investigate intermittent failures."
+    },
+    {
+      "id": "linux-observation",
+      "terms": [
+        "linux",
+        "little cpu",
+        "slow process",
+        "blocked",
+        "profiling"
+      ],
+      "source": "https://man7.org/linux/man-pages/man1/time.1.html",
+      "text": "Elapsed time includes waiting; user and system CPU times count execution. Low CPU utilization can coexist with slow IO, lock waits or scheduling delays. Inspect process state, IO counters and syscall timing before choosing an optimization. Measure a representative workload and separate CPU costs from wall-clock latency."
+    },
+    {
+      "id": "api-retry",
+      "terms": [
+        "retry",
+        "retries",
+        "idempotency",
+        "payments",
+        "idempotent"
+      ],
+      "source": "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2",
+      "text": "An idempotent operation has the same intended server effect when repeated, not necessarily an identical response. A timeout can leave success ambiguous. Non-idempotent operations require application safeguards before automatic retries, such as a deduplication key and an atomically recorded operation/result. Concurrent duplicates and key reuse need defined semantics."
+    },
+    {
+      "id": "design-cache",
+      "terms": [
+        "cache",
+        "caching",
+        "stale",
+        "invalidation"
+      ],
+      "source": "https://www.rfc-editor.org/rfc/rfc9111.html",
+      "text": "Caching trades freshness for lower latency and load. Keys must include dimensions that affect the representation. Expiry, validation and invalidation are different policies. Concurrent writes and delayed invalidations can expose stale values. Define acceptable staleness and observe key/version/timing before attributing a failure to one cause."
+    }
+  ]
+}

@@ -16,6 +16,10 @@ import numpy as np
 from audio_capture import AudioStreamCapture, CaptureSettings
 from ollama_client import OllamaClient, OllamaError
 from prompting import build_messages, load_context, retrieval_anchor
+from interview_intelligence import understand, claim_warnings
+from answer_engine import generate
+from context_index import vocabulary
+from session_state import turn_state
 from question_processing import (
     clean_interviewer_text, is_meta_only, looks_incomplete,
     merge_segments, normalize_phrase, prepared_introduction, speech_intent,
@@ -59,7 +63,7 @@ def load_configuration(path):
         except (ValueError, TypeError):
             raise ValueError(f'In config.json, {key} must be a number from {low} to {high}.') from None
         data[key] = int(value) if key in integer_keys else value
-    for key in ('always_on_top', 'enable_live_preview', 'pause_previews_while_answering'):
+    for key in ('always_on_top', 'enable_live_preview', 'pause_previews_while_answering', 'enable_context_vocabulary'):
         if key in data and not isinstance(data[key], bool):
             raise ValueError(f'In config.json, {key} must be true or false.')
     if data.get('min_utterance_seconds', .25) > data.get('max_utterance_seconds', 45):
@@ -95,7 +99,7 @@ class InterviewAssistantApp(tk.Tk):
         # Eight maximum-length chunks cap queued audio at about 23 MiB at 16 kHz.
         self.audio_queue: queue.PriorityQueue = queue.PriorityQueue(maxsize=8)
         self.audio_sequence = itertools.count()
-        self.question_queue: queue.Queue = queue.Queue()
+        self.question_queue: queue.Queue = queue.Queue(maxsize=1)
         self.requests = RequestEpoch()
         self.answer_in_progress = threading.Event()
         self.history_lock = threading.Lock()
@@ -108,6 +112,7 @@ class InterviewAssistantApp(tk.Tk):
         self._closed = False
         self.overlay = OverlayBridge()
         self.overlay_preferences = preferences(self.config_data.get('overlay', {}))
+        self.interactive_serial = 0
         self.overlay_visible = False
         self.answer_frozen = False
         self.deferred_questions = []
@@ -123,6 +128,9 @@ class InterviewAssistantApp(tk.Tk):
         self.stage_timings = StageTimings()
         self._finalize_scheduled_at = None
         self._warmup_lock = threading.Lock()
+        self.practice_enabled = False
+        self.practice_data = {}
+        self.practice_window = None
         self._active_question = ''
         self._services_loading = threading.Event()
         self._transcribing = threading.Event()
@@ -158,7 +166,7 @@ class InterviewAssistantApp(tk.Tk):
         )
 
         self._build_ui()
-        if self.overlay_preferences['enabled']:
+        if self.overlay_preferences['auto_start']:
             self.after(0, self.show_overlay)
         self.after(40, self._drain_events)
 
@@ -291,6 +299,7 @@ class InterviewAssistantApp(tk.Tk):
         overlay_row = ttk.Frame(self, padding=(10, 0, 10, 8))
         overlay_row.pack(fill='x')
         ttk.Button(overlay_row, text='Show / restore overlay', command=self.show_overlay).pack(side='left')
+        ttk.Button(overlay_row, text='Interactive overlay', command=self.restore_interactive).pack(side='left')
         ttk.Button(overlay_row, text='Hide overlay', command=self.hide_overlay).pack(side='left', padx=6)
         self.freeze_var = tk.BooleanVar(value=False)
         ttk.Checkbutton(overlay_row, text='Freeze answer', variable=self.freeze_var,
@@ -301,7 +310,48 @@ class InterviewAssistantApp(tk.Tk):
         self.overlay_status = tk.StringVar(value='Overlay optional')
         ttk.Label(self, textvariable=self.overlay_status, padding=(10, 0, 10, 5),
                   wraplength=740).pack(fill='x')
+        ttk.Button(overlay_row, text='Practice review', command=self.show_practice_review).pack(side='right')
         ttk.Button(overlay_row, text='Retry services', command=self.retry_services).pack(side='right')
+
+    def restore_interactive(self):
+        self.interactive_serial += 1
+        self.show_overlay()
+
+    def show_practice_review(self):
+        if self.practice_window is not None:
+            self.practice_window.lift()
+            return
+        self.practice_enabled = True
+        window = self.practice_window = tk.Toplevel(self)
+        window.title('Practice review - RAM only')
+        view = ScrolledText(window, width=90, height=28, wrap='word')
+        view.pack(fill='both', expand=True)
+        timer = [None]
+        def refresh():
+            if self.practice_window is not window:
+                return
+            data = dict(self.practice_data)
+            data['last_error'] = self.last_error
+            data['error_stage'] = getattr(self, '_error_stage', '')
+            data['audio_health'] = dict(self.capture.metrics) if self.capture else getattr(self, '_last_audio_health', {})
+            data['latest_stage_timings'] = self.stage_timings.snapshot()
+            view.delete('1.0', 'end')
+            view.insert('1.0', json.dumps(data, indent=2, ensure_ascii=False))
+            timer[0] = window.after(500, refresh)
+        def copy():
+            self.clipboard_clear()
+            self.clipboard_append(view.get('1.0', 'end-1c'))
+        def close():
+            if timer[0] is not None:
+                window.after_cancel(timer[0])
+            self.practice_enabled = False
+            self.practice_data.clear()
+            self.practice_window = None
+            window.destroy()
+        ttk.Label(window, text='Enabled while open. Close to clear. Copy may enter Windows clipboard history.').pack()
+        ttk.Button(window, text='Copy review', command=copy).pack()
+        window.protocol('WM_DELETE_WINDOW', close)
+        refresh()
 
     def show_timings(self):
         values = self.stage_timings.snapshot()
@@ -318,6 +368,13 @@ class InterviewAssistantApp(tk.Tk):
         }
         lines = [f'{label}: {values[key] * 1000:.1f} ms' for key, label in labels.items() if key in values]
         lines.append(f'Audio questions missed due to overload: {self.audio_dropped}')
+        for key, label in (('audio_discontinuities', 'Capture discontinuities'),
+                           ('audio_frames', 'Audio frames received'),
+                           ('audio_damaged_utterances', 'Damaged utterances withheld')):
+            if key in values:
+                lines.append(f'{label}: {int(values[key])}')
+        if 'audio_buffer_seconds' in values:
+            lines.append(f"Capture buffer: {values['audio_buffer_seconds'] * 1000:.0f} ms")
         messagebox.showinfo('Timing details', '\n'.join(lines) +
                             '\n\nLatest measurement per stage; values can come from different turns.\n'
                             'Kept in memory only. Missing stages have not run yet.' +
@@ -433,6 +490,7 @@ class InterviewAssistantApp(tk.Tk):
         self.status_label.set(self._overlay_status_text())
         self.overlay.publish(dict(
             visible=self.overlay_visible, preferences=dict(self.overlay_preferences),
+            interactive_serial=self.interactive_serial,
             restore_serial=self._overlay_restore_serial,
             question=self._frozen_question if self.answer_frozen else self._question_text,
             question_partial=self._frozen_question_partial if self.answer_frozen else self._question_partial,
@@ -454,7 +512,10 @@ class InterviewAssistantApp(tk.Tk):
         if 'token limit' in status:
             return 'Answer limit reached - Ask for the remaining part'
         if any(word in status for word in ('error', 'not running', 'failed', "couldn't", 'too fast')):
-            return 'Connection issue'
+            stage = getattr(self, '_error_stage', '')
+            return {'audio': 'Audio issue', 'speech': 'Transcription issue',
+                    'context': 'Context issue', 'ui': 'Display issue',
+                    'answer': 'Answer issue'}.get(stage, 'Connection issue')
         if self.answer_in_progress.is_set():
             return 'Generating'
         if self._transcribing.is_set():
@@ -485,8 +546,10 @@ class InterviewAssistantApp(tk.Tk):
             self._warmup_lock.release()
 
     def _load_services(self):
+        services_started = time.perf_counter()
         if not self.ollama.is_available():
-            self.events.put(("status", "Ollama is not running. Start it, then choose Retry services."))
+            detail = self.ollama.last_availability_error or 'The local Ollama API did not respond.'
+            self.events.put(('service_error', ('connection', detail)))
             return
 
         self.events.put(("status", "Loading Whisper…"))
@@ -501,7 +564,10 @@ class InterviewAssistantApp(tk.Tk):
             self.events.put(('service_error', ('speech', str(exc))))
             return
 
+        self.transcriber.vocabulary = vocabulary(self.context_data) if self.config_data.get('enable_context_vocabulary', False) else ''
         self.events.put(("status", "Warming up answer model…"))
+        self.stage_timings.record(speech_ready=time.perf_counter() - services_started)
+        model_started = time.perf_counter()
         try:
             if not self.answer_in_progress.is_set():
                 # Prime the shared answer instructions as well as loading the model.
@@ -510,6 +576,7 @@ class InterviewAssistantApp(tk.Tk):
         except OllamaError as exc:
             self.events.put(('service_error', ('answer', str(exc))))
             return
+        self.stage_timings.record(model_ready=time.perf_counter() - model_started, services_ready=time.perf_counter() - services_started)
         self.events.put(("status", "Ready"))
 
     # =============================================================
@@ -564,6 +631,7 @@ class InterviewAssistantApp(tk.Tk):
                 self.events.put(("status_audio", (session, status)))
             ),
             on_metrics=lambda metrics: self.events.put(('audio_metrics', (session, metrics))),
+            on_discontinuity=lambda: self.events.put(('audio_gap', session)),
         )
 
         self.capture.start(self.mode.get())
@@ -665,6 +733,8 @@ class InterviewAssistantApp(tk.Tk):
                 )
                 seconds = time.perf_counter() - started
                 validation_started = time.perf_counter()
+                if self.practice_enabled and final:
+                    self.events.put(('practice_transcript', (self.capture_session, result, speech_intent(result))))
                 cleaned = result.strip() if speech_intent(result) == 'checkin' else clean_interviewer_text(result)
                 if (utterance_id[0] != self.capture_session
                         or reset_epoch != self.audio_reset_epoch):
@@ -830,6 +900,21 @@ class InterviewAssistantApp(tk.Tk):
                 self.deferred_questions[:] = self.deferred_questions[-8:]
             return
 
+        decision = understand(question, self.context_data, self.history)
+        if decision.route in ('preserve', 'ignore') or (decision.route in ('wait', 'hold') and not confirmed):
+            if decision.route == 'hold':
+                self.deferred_questions.append(question)
+                self.deferred_questions[:] = self.deferred_questions[-8:]
+                self.status.set('Question held; use Next to review it.')
+            return
+        if decision.route == 'action':
+            self.requests.advance()
+            self.answer_in_progress.clear()
+            cue = 'Practice action: ' + question.rstrip('.?') + '. Do this yourself when ready.'
+            self.events.put(('answer_reset', self.requests.current))
+            self.events.put(('answer_token', (self.requests.current, cue)))
+            return
+
         if self.answer_in_progress.is_set() and normalize_phrase(question) == self._active_question:
             return
         self._display_question(question)
@@ -859,6 +944,12 @@ class InterviewAssistantApp(tk.Tk):
 
         self.answer_in_progress.set()
         self.events.put(("status_answer", (request_id, "Generating answer…")))
+        # Only the newest pending request matters; the active worker owns its socket.
+        try:
+            self.question_queue.get_nowait()
+            self.question_queue.task_done()
+        except queue.Empty:
+            pass
         self.question_queue.put((request_id, question, time.perf_counter()))
 
     def _answer_worker(self):
@@ -872,7 +963,8 @@ class InterviewAssistantApp(tk.Tk):
                     self._generate_answer(request_id, question, queued_at)
             except Exception as exc:
                 if self.requests.is_current(request_id):
-                    self.events.put(("answer_error", (request_id, str(exc))))
+                    self.events.put(("answer_error", (request_id, f'{type(exc).__name__}: {exc}',
+                                                      'context' if isinstance(exc, (ValueError, OSError)) else 'answer')))
             finally:
                 if self.requests.is_current(request_id):
                     self.answer_in_progress.clear()
@@ -885,10 +977,24 @@ class InterviewAssistantApp(tk.Tk):
             history = list(self.history)
         started = time.perf_counter()
         self.stage_timings.record(generation_queue=started - queued_at)
+        refreshed = load_context(ROOT / 'context')
+        if getattr(refreshed, 'revision', None) != getattr(self.context_data, 'revision', None):
+            self.context_data = refreshed
+            # References remain useful, but generated answers from older facts do not.
+            with self.history_lock:
+                self.history = [dict(t, answer='') for t in self.history]
+                history = list(self.history)
+        if self.transcriber is not None:
+            self.transcriber.vocabulary = vocabulary(self.context_data) if self.config_data.get('enable_context_vocabulary', False) else ''
+        diagnostics = {}
         messages, category = build_messages(
             self.context_data, question, history, history_turns=self.history_turns,
+            num_ctx=self.ollama.num_ctx, max_answer_tokens=max(self.ollama.max_tokens, 400),
+            diagnostics=diagnostics,
         )
         self.stage_timings.record(context=time.perf_counter() - started)
+        if self.practice_enabled:
+            self.events.put(('practice_request', (request_id, question, json.dumps(messages, ensure_ascii=False), category, diagnostics)))
         self.events.put(("status_answer", (request_id, "Generating")))
         # Keep the active question in RAM immediately. A genuine follow-up
         # can arrive while the first answer is still streaming.
@@ -897,13 +1003,19 @@ class InterviewAssistantApp(tk.Tk):
             provisional = {
                 "question": question, "answer": "", "category": category,
                 "retrieval_question": anchor[-800:],
+                "active_entity": diagnostics.get("active_entity") or next((section.entity for section in getattr(self.context_data, "sections", []) if f"{section.source}:{section.line}" in diagnostics.get("selected_sources", [])), ""),
             }
+            evidence = json.loads(messages[-1]['content'])
+            provisional['active_project'] = provisional['active_entity'] if category == 'project' else ''
+            provisional['active_employer'] = provisional['active_entity'] if category in ('employment', 'internship') else ''
+            provisional.update(turn_state(question, '\n'.join(f['text'] for f in evidence['candidate_facts']),
+                                           provisional['active_entity'], self.history[-1] if self.history else None))
             if self.requests.is_current(request_id):
                 self.history.append(provisional)
                 self.history = self.history[-4:]
         try:
-            answer, metrics = self.ollama.chat_stream(
-                messages,
+            answer, metrics = generate(
+                self.ollama, messages, diagnostics=diagnostics,
                 on_token=lambda token: self.events.put(
                     ("answer_token", (request_id, token))
                 ) if self.requests.is_current(request_id) else None,
@@ -923,6 +1035,10 @@ class InterviewAssistantApp(tk.Tk):
                 with self.history_lock:
                     if provisional in self.history:
                         provisional["answer"] = answer
+            warnings = (claim_warnings(answer, '\n'.join(f['text'] for f in evidence['candidate_facts']))
+                        if diagnostics.get('route') == 'personal' else [])
+            if self.practice_enabled:
+                self.events.put(('practice_validation', (request_id, warnings, dict(diagnostics))))
             total = time.perf_counter() - queued_at
             first = metrics.get("first_token_seconds", 0.0)
             generation = metrics.get("generation_seconds", 0.0)
@@ -930,13 +1046,16 @@ class InterviewAssistantApp(tk.Tk):
                 request_id,
                 f"LLM first {first:.1f}s | answer {generation:.1f}s | total {total:.1f}s",
             )))
-            self.events.put(("status_answer", (
-                request_id, ('Answer reached the token limit; ask for the remaining part.'
-                             if metrics.get('limited') else ('Listening…' if self.capture else 'Answer ready')),
-            )))
+            status = 'Listening…' if self.capture else 'Answer ready'
+            if metrics.get('limited'):
+                status = 'Answer reached the token limit; ask for the remaining part.'
+            if warnings:
+                status = 'Check this answer against your notes; some claims may be unsupported.'
+            self.events.put(('status_answer', (request_id, status)))
         except OllamaError as exc:
             if self.requests.is_current(request_id):
-                self.events.put(("answer_error", (request_id, str(exc))))
+                stage = 'connection' if isinstance(exc.__cause__, OSError) else 'answer'
+                self.events.put(("answer_error", (request_id, f'{type(exc).__name__}: {exc}', stage)))
 
     # =============================================================
     # MANUAL INPUT / CONTEXT
@@ -971,6 +1090,9 @@ class InterviewAssistantApp(tk.Tk):
         self._discard_queued_audio()
         self.deferred_questions.clear()
         self.context_data = context_data
+        self._active_question = ''
+        if self.transcriber is not None:
+            self.transcriber.vocabulary = vocabulary(context_data) if self.config_data.get('enable_context_vocabulary', False) else ''
         with self.history_lock:
             self.history.clear()
         self.requests.advance()
@@ -978,12 +1100,14 @@ class InterviewAssistantApp(tk.Tk):
         self.status.set("Context loaded. Conversation reset.")
 
     def clear_all(self):
+        self.practice_data.clear()
         self._audio_notice_until = 0.0
         self.deferred_questions.clear()
         self._answer_text = ''
         self._frozen_text = ''
         self._question_text = self._frozen_question = ''
         self._question_partial = self._frozen_question_partial = False
+        self._active_question = ''
         self.requests.advance()
         self.answer_in_progress.clear()
         self.input_epoch += 1
@@ -1007,12 +1131,33 @@ class InterviewAssistantApp(tk.Tk):
         try:
             for _ in range(400):
                 kind, payload = self.events.get_nowait()
-                if kind == 'accept_question':
+                if kind == 'practice_transcript':
+                    session, transcript, decision = payload
+                    if self.practice_enabled and session == self.capture_session:
+                        self.practice_data.update(transcript=transcript, decision=decision, source=self.capture.mode if self.capture else 'stopped')
+                        if transcript.strip():
+                            self.practice_data['last_nonempty_transcript'] = transcript
+                elif kind == 'practice_request':
+                    ident, question, prompt, category = payload[:4]
+                    diagnostics = payload[4] if len(payload) > 4 else {}
+                    if self.practice_enabled and self.requests.is_current(ident):
+                        for key in ('selection_valid', 'used_fact_ids', 'missing_detail', 'conflict_withheld', 'conflict_variants_shown', 'validation_warnings'):
+                            self.practice_data.pop(key, None)
+                        self.practice_data.update(diagnostics)
+                        self.practice_data.update(request_id=ident, question=question, selected_prompt=prompt,
+                                                  category=category, generated_answer='')
+                elif kind == 'practice_validation':
+                    ident, warnings = payload[:2]
+                    if self.practice_enabled and self.requests.is_current(ident):
+                        self.practice_data['validation_warnings'] = warnings
+                        if len(payload) > 2:
+                            self.practice_data.update(payload[2])
+                elif kind == 'accept_question':
                     reset_epoch, manual_epoch, question = payload
                     if (reset_epoch == self.audio_reset_epoch
                             and manual_epoch == self.manual_question_epoch):
                         intent = speech_intent(question)
-                        if intent == 'question':
+                        if intent == 'question' or understand(question, self.context_data, self.history).route == 'action':
                             if normalize_phrase(question) != self._active_question:
                                 self._enqueue_question(question)
                         elif intent in ('checkin', 'uncertain'):
@@ -1026,6 +1171,7 @@ class InterviewAssistantApp(tk.Tk):
                     session, status = payload
                     if session == self.capture_session:
                         if status.startswith('Audio error:'):
+                            self._error_stage = 'audio'
                             self.last_error = status
                             if self.capture is not None:
                                 self.capture.stop()
@@ -1036,6 +1182,7 @@ class InterviewAssistantApp(tk.Tk):
                             self.status.set(status)
                 elif kind == 'service_error':
                     service, self.last_error = payload
+                    self._error_stage = service if service in ('speech', 'connection') else 'answer'
                     self.status.set("Couldn't load speech recognition. Choose Retry services." if service == 'speech'
                                     else "Couldn't load the answer model. Check Ollama, then choose Retry services.")
                 elif kind == 'audio_overload':
@@ -1046,7 +1193,16 @@ class InterviewAssistantApp(tk.Tk):
                 elif kind == 'audio_metrics':
                     session, metrics = payload
                     if session == self.capture_session:
+                        if not hasattr(self, '_last_audio_health'):
+                            self._last_audio_health = {}
+                        self._last_audio_health.update(metrics)
                         self.stage_timings.record(**metrics)
+                elif kind == 'audio_gap':
+                    if payload == self.capture_session:
+                        self.audio_reset_epoch += 1
+                        self._cancel_pending_timer(clear_segments=True)
+                        self._audio_notice_until = time.perf_counter() + 5
+                        self.status.set('Audio gap detected. Repeat or type the question.')
                 elif kind == "status_answer":
                     request_id, status = payload
                     if self.requests.is_current(request_id):
@@ -1065,6 +1221,8 @@ class InterviewAssistantApp(tk.Tk):
                     request_id, token = payload
                     if self.requests.is_current(request_id):
                         self._answer_text += token
+                        if self.practice_enabled:
+                            self.practice_data['generated_answer'] = self._answer_text
                         if not self.answer_frozen:
                             self.answer.insert("end", token)
                             self.answer.see("end")
@@ -1083,17 +1241,30 @@ class InterviewAssistantApp(tk.Tk):
                     if self.requests.is_current(request_id):
                         self.timing.set(message)
                 elif kind == "answer_error":
-                    request_id, message = payload
+                    request_id, message = payload[:2]
                     if self.requests.is_current(request_id):
+                        self._error_stage = payload[2] if len(payload) > 2 else 'answer'
                         self.last_error = message
-                        self.status.set("Couldn't finish the answer. Check Ollama, then retry the question.")
+                        self.status.set("Couldn't finish the answer. See Practice review or Timing details.")
                 elif kind == "error":
+                    self._error_stage = 'speech'
                     self.last_error = str(payload)
                     self.status.set("Couldn't process the audio. Try again or type the question.")
         except queue.Empty:
             pass
-        self._sync_overlay()
-        self.after(40, self._drain_events)
+        except Exception as exc:
+            # One malformed diagnostic/event must not permanently stop answer delivery.
+            self._error_stage = 'ui'
+            self.last_error = f'{type(exc).__name__}: {exc}'
+            self.status.set("Couldn't update the display. See Practice review or Timing details.")
+        try:
+            self._sync_overlay()
+        except Exception as exc:
+            self._error_stage = 'ui'
+            self.last_error = f'{type(exc).__name__}: {exc}'
+        finally:
+            if not self._closed:
+                self.after(40, self._drain_events)
 
     # =============================================================
     # CLOSE
@@ -1101,6 +1272,8 @@ class InterviewAssistantApp(tk.Tk):
 
     def _on_close(self):
         self._closed = True
+        self.practice_enabled = False
+        self.practice_data.clear()
         if self._preferences_timer is not None:
             self.after_cancel(self._preferences_timer)
             self._save_overlay_preferences()

@@ -108,8 +108,11 @@ class StateTests(unittest.TestCase):
         questions = ['What is C?', 'What is C++?', 'What is C#?']
         self.assertEqual(len({normalize_phrase(q) for q in questions}), 3)
         for question in questions:
+            previous = self.app.requests.current
             self.app._enqueue_question(question)
-        self.assertEqual(self.app.question_queue.qsize(), 3)
+            self.assertGreater(self.app.requests.current, previous)
+        self.assertEqual(self.app.question_queue.qsize(), 1)
+        self.assertEqual(self.app.question_queue.get_nowait()[1], questions[-1])
 
     def test_technical_language_followup_does_not_reuse_project(self):
         history = [{'question': 'Tell me about your project', 'category': 'project',
@@ -120,13 +123,13 @@ class StateTests(unittest.TestCase):
             self.assertEqual(category, 'technical')
             self.assertNotIn('Unrelated private project', messages[0]['content'])
 
-    def test_connection_error_is_short_and_details_stay_in_memory(self):
+    def test_answer_error_is_short_and_details_stay_in_memory(self):
         app = self.app
         request = app.requests.advance()
         app.events.put(('answer_error', (request, 'synthetic technical detail')))
         self.drain()
-        self.assertEqual(app._overlay_status_text(), 'Connection issue')
-        self.assertIn('Check Ollama', app.status.get())
+        self.assertEqual(app._overlay_status_text(), 'Answer issue')
+        self.assertIn('Practice review', app.status.get())
         self.assertNotIn('synthetic', app.status.get())
         self.assertEqual(app.last_error, 'synthetic technical detail')
 

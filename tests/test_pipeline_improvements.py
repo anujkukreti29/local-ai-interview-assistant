@@ -19,29 +19,29 @@ class RelevanceTests(unittest.TestCase):
     def test_named_project_change_does_not_inherit_old_project(self):
         messages, category = build_messages(self.context, 'What about your Beta project?', self.history)
         self.assertEqual(category, 'project')
-        self.assertIn('time zones', messages[0]['content'])
-        self.assertNotIn('indexing', messages[0]['content'])
+        self.assertIn('time zones', messages[-1]['content'])
+        self.assertNotIn('indexing', messages[-1]['content'])
         self.assertEqual(len(messages), 2)
 
     def test_pronoun_followup_keeps_anchor(self):
         for question in ('What was the biggest challenge?', 'How did you implement it?'):
             messages, category = build_messages(self.context, question, self.history)
             self.assertEqual(category, 'project')
-            self.assertIn('indexing', messages[0]['content'])
-            self.assertNotIn('time zones', messages[0]['content'])
+            self.assertIn('indexing', messages[-1]['content'])
+            self.assertNotIn('time zones', messages[-1]['content'])
 
     def test_explicit_technical_subject_resets_personal_context(self):
         for question in ('And what is Python?', 'How does a database store those records?',
                          'What about Python lists?'):
             messages, category = build_messages(self.context, question, self.history)
             self.assertEqual(category, 'technical')
-            self.assertNotIn('PROJECT:', messages[0]['content'])
+            self.assertNotIn('PROJECT:', messages[-1]['content'])
             self.assertEqual(len(messages), 2)
 
     def test_profile_status_is_not_hardcoded(self):
         messages, _ = build_messages({'profile': 'NAME: Example\nEDUCATION: Graduated in 2020'}, 'Tell me about your education')
-        self.assertNotIn('2027', messages[0]['content'])
-        self.assertIn('2020', messages[0]['content'])
+        self.assertNotIn('2027', messages[-1]['content'])
+        self.assertIn('2020', messages[-1]['content'])
 
 
 class StreamMetricsTests(unittest.TestCase):

@@ -171,71 +171,9 @@ def merge_segments(segments: list[str], new_segment: str) -> list[str]:
     return result
 
 
-def prepared_introduction(question: str, context: dict[str, str]) -> str | None:
-    """Instant, factual intro for common short introduction requests.
-
-    Only available when the profile explicitly contains the required facts.
-    Different/personalized interview prompts still go to Ollama.
-    """
-    q = normalize_phrase(question)
-    prompts = (
-        "tell me about yourself", "introduce yourself", "your introduction",
-        "give me a brief intro", "give me a short intro", "give me an intro",
-        "give me your intro", "give me a brief introduction",
-        "give me a short introduction", "briefly introduce yourself",
-        "quick introduction", "brief intro", "short intro",
-        "say a little about yourself", "tell us about yourself",
-    )
-    if not any(phrase in q for phrase in prompts):
-        return None
-    if any(phrase in q for phrase in (
-        "specifically", "focus on", "in detail", "two minutes", "three minutes",
-        "walk me through", "resume", "your project", "your experience",
-        "this company", "this role", "this job", "for the job",
-        "for the role", "for an internship", "one minute", "60 seconds",
-        " and ", " also ",
-    )):
-        return None
-
-    profile = context.get("profile", "")
-    fields: dict[str, str] = {}
-    for line in profile.splitlines():
-        key, separator, value = line.partition(":")
-        if separator:
-            fields[key.strip().upper()] = value.strip()
-
-    name = fields.get("NAME", "")
-    education = fields.get("EDUCATION", "")
-    work = fields.get("MAIN EXPERIENCE", "")
-    strengths = fields.get("TECHNICAL STRENGTHS", "")
-    if not all((name, education, work, strengths)):
-        return None
-    if not re.fullmatch(r"[a-zA-Z][a-zA-Z .'-]{1,80}", name):
-        return None
-
-    graduation = re.search(r"graduating in\s+(20\d{2})", education, re.I)
-    # The immediate version should be used only for the clearly verified student
-    # profile structure. If these facts aren't present, use normal generation.
-    if not graduation or not re.search(r"\bB\.?Tech\b", education, re.I):
-        return None
-    branch = re.search(r"Computer Science and Design", education, re.I)
-    if not branch:
-        return None
-    if not re.search(r"AI|evaluation|coding.agent|benchmark", work, re.I):
-        return None
-    tools = [tool for tool in ("Python", "Docker", "Git")
-             if re.search(rf"\b{tool}\b", strengths)]
-    if not tools:
-        return None
-    tools_sentence = ", ".join(tools[:-1]) + (" and " if len(tools) > 1 else "") + tools[-1]
-    return (
-        f"Hi, I'm {name}. I'm currently pursuing my B.Tech in Computer "
-        f"Science and Design, and I'll graduate in {graduation.group(1)}. "
-        f"I've gained practical experience in AI evaluation and coding-agent "
-        f"benchmarks, including testing technical tasks and checking their "
-        f"results. I work with tools like {tools_sentence}, and I'm "
-        f"interested in growing further in AI engineering and software development."
-    )
+def prepared_introduction(question, context):
+    # All introductions use the same grounded generation path.
+    return None
 
 
 def speech_intent(text: str) -> str:
@@ -249,7 +187,7 @@ def speech_intent(text: str) -> str:
         return 'acknowledgement'
     if looks_incomplete(cleaned):
         return 'incomplete'
-    if re.match(r"^(?:(?:please|briefly|and) )?(?:write|implement|what|why|how|which|who|where|when|explain|describe|define|compare|introduce|tell|give|walk|can|could|would|do|did|have|is|are|should)\b", n):
+    if re.match(r"^(?:(?:please|briefly|and) )?(?:design|architect|show|demonstrate|write|implement|what|why|how|which|who|where|when|explain|describe|define|compare|introduce|tell|give|walk|can|could|would|do|does|did|have|has|is|are|was|were|will|should)\b", n):
         return 'question'
     if re.match(r"^(?:i|we|he|she|they|it|the|my|our|this|that)\b", n) and not cleaned.endswith('?'):
         return 'background'

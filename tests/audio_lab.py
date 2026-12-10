@@ -71,6 +71,8 @@ try {
 '''
     encoded = json.loads(subprocess.check_output(['powershell', '-NoProfile', '-Command', script],
                                                   input=json.dumps(SAMPLES), text=True))
+    if isinstance(encoded, str):
+        encoded = [encoded]
     for data in encoded:
         with wave.open(io.BytesIO(base64.b64decode(data)), 'rb') as source:
             assert source.getsampwidth() == 2
@@ -106,12 +108,14 @@ def main():
     parser.add_argument('--output', type=Path)
     parser.add_argument('--review', action='store_true', help='Print synthetic reference/recognition for review only')
     parser.add_argument('--loopback', action='store_true', help='Play one synthetic question through the default speaker and capture it locally')
+    parser.add_argument('--hints', default='', help='Optional synthetic vocabulary for a controlled comparison')
     args = parser.parse_args()
     cached = list((Path.home()/'.cache/huggingface/hub/models--Systran--faster-whisper-base.en/snapshots').glob('*/model.bin'))
     if not cached: raise SystemExit('Existing base.en cache required; this tool does not download models.')
     config = json.loads((ROOT/'config.json').read_text())
     assert config['whisper_model'] == 'base.en', 'Use the configured existing model; update the cache lookup for other names.'
     started = time.perf_counter(); transcriber = LocalTranscriber(str(cached[0].parent)); load = time.perf_counter()-started
+    transcriber.vocabulary = args.hints
     settings = CaptureSettings(**{k: v for k,v in config.items() if k in CaptureSettings.__dataclass_fields__})
     if args.loopback:
         import soundcard as sc

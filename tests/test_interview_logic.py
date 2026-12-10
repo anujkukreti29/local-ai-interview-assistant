@@ -44,92 +44,60 @@ class QuestionProcessingTests(unittest.TestCase):
 
 
 class ContextTests(unittest.TestCase):
-    def test_actual_student_context(self):
-        msg, category = build_messages(CTX, "Tell me about your education")
-        self.assertEqual(category, "profile")
-        self.assertIn("2027", msg[0]["content"])
-        self.assertNotIn("PERSONAL PROJECTS", msg[0]["content"])
+    def setUp(self):
+        self.ctx = {'profile': 'NAME: Sample Candidate\nEDUCATION: Physics, graduating in 2028',
+                    'projects': 'PROJECT: Lantern\nTools: Python\nChallenge: Broken sensors\n\nPROJECT: Quartz\nTools: SQL\nChallenge: Slow joins',
+                    'internships': 'INTERNSHIP: Cedar Labs\nTools: Docker\nWork: Built test environments'}
 
-    def test_terminal_bench_context(self):
-        msgs, cat = build_messages(CTX, "Tell me about your Terminal-Bench work")
-        self.assertEqual(cat, "benchmark")
-        self.assertIn("Harbor", msgs[0]["content"])
-        self.assertNotIn("Movie Recommendation", msgs[0]["content"])
+    def test_education_uses_facts(self):
+        messages, category = build_messages(self.ctx, 'Tell me about your education')
+        self.assertEqual(category, 'profile')
+        self.assertIn('2028', messages[-1]['content'])
 
-    def test_debug_evaluation_context(self):
-        msgs, cat = build_messages(CTX, "How would you debug an AI evaluation environment?")
-        self.assertEqual(cat, "benchmark")
-        self.assertIn("EVALUATION / BENCHMARK EXPERIENCE", msgs[0]["content"])
+    def test_personal_work_is_not_theory(self):
+        messages, category = build_messages(self.ctx, 'How did you use Docker at Cedar Labs?')
+        self.assertEqual(category, 'internship')
+        self.assertIn('Built test environments', messages[-1]['content'])
+        messages, category = build_messages(self.ctx, 'What is Docker?')
+        self.assertEqual(category, 'technical')
+        self.assertNotIn('Built test environments', messages[-1]['content'])
 
-    def test_ai_interest_context(self):
-        _, cat = build_messages(CTX, "Why are you interested in AI evaluation?")
-        self.assertEqual(cat, "benchmark")
+    def test_hypothetical_is_not_past_experience(self):
+        messages, category = build_messages(self.ctx, 'How would you use Docker?')
+        self.assertEqual(category, 'hypothetical')
+        self.assertNotIn('Built test environments', messages[-1]['content'])
 
-    def test_role_in_ai_is_not_role_fit_project(self):
-        _, cat = build_messages(CTX, "What was your role in AI evaluation?")
-        self.assertEqual(cat, "benchmark")
+    def test_named_project(self):
+        messages, category = build_messages(self.ctx, 'Tell me about Lantern')
+        self.assertEqual(category, 'project')
+        self.assertIn('Broken sensors', messages[-1]['content'])
+        self.assertNotIn('Slow joins', messages[-1]['content'])
 
-    def test_project_name(self):
-        msgs, cat = build_messages(CTX, "Tell me about Mayabu")
-        self.assertEqual(cat, "project")
-        self.assertIn("Product Matching", msgs[0]["content"])
-        self.assertNotIn("HANDSHAKE AI", msgs[0]["content"].upper())
+    def test_followup_during_streaming(self):
+        history = [dict(question='Tell me about Lantern', category='project', answer='', active_entity='Lantern')]
+        messages, category = build_messages(self.ctx, 'How did you handle it?', history)
+        self.assertEqual(category, 'project')
+        self.assertIn('Broken sensors', messages[-1]['content'])
 
-    def test_projects_do_not_become_academic(self):
-        msgs, cat = build_messages(CTX, "Tell me about your college project")
-        self.assertEqual(cat, "project")
-        self.assertIn("No verified matching project facts", msgs[0]["content"])
-        self.assertNotIn("PROJECT: Mayabu", msgs[0]["content"])
+    def test_new_technical_topic(self):
+        history = [dict(question='Tell me about Lantern', category='project', answer='', active_entity='Lantern')]
+        messages, category = build_messages(self.ctx, 'What is polymorphism?', history)
+        self.assertEqual(category, 'technical')
+        self.assertNotIn('Lantern', messages[-1]['content'])
 
-    def test_internship_separate(self):
-        msgs, cat = build_messages(CTX, "Tell me about your internship")
-        self.assertEqual(cat, "internship")
-        self.assertIn("Caudal AI", msgs[0]["content"])
-        self.assertNotIn("PROJECT: Mayabu", msgs[0]["content"])
+    def test_missing_company_stays_missing(self):
+        import json
+        messages, category = build_messages({}, 'Why this company?')
+        self.assertEqual(category, 'company')
+        self.assertEqual(json.loads(messages[-1]['content'])['candidate_facts'], [])
 
-    def test_project_followup_anchor(self):
-        h = [{"question": "Tell me about Mayabu", "answer": "It matches products.",
-              "category": "project", "retrieval_question": "Tell me about Mayabu"}]
-        msgs, cat = build_messages(CTX, "What was the most difficult part?", h)
-        self.assertEqual(cat, "project")
-        self.assertIn("Different retailers use different naming", msgs[0]["content"])
-        self.assertEqual(msgs[-1]["content"], "What was the most difficult part?")
+    def test_unknown_project_not_substituted(self):
+        import json
+        messages, _ = build_messages(self.ctx, 'Tell me about the weather app project you built')
+        self.assertEqual(json.loads(messages[-1]['content'])['candidate_facts'], [])
 
-    def test_followup_while_previous_answer_streams(self):
-        h = [{"question": "Tell me about Mayabu", "answer": "", "category": "project"}]
-        msgs, cat = build_messages(CTX, "How did you handle it?", h)
-        self.assertEqual(cat, "project")
-        self.assertIn("PROJECT CONTEXT", msgs[0]["content"])
-        self.assertEqual(len(msgs), 2)  # no empty/unfinished prior assistant message
-
-    def test_new_technical_topic_resets_context(self):
-        h = [{"question": "Tell me about Mayabu", "answer": "It matches products.",
-              "category": "project"}]
-        msgs, cat = build_messages(CTX, "What is polymorphism?", h)
-        self.assertEqual(cat, "technical")
-        self.assertEqual(len(msgs), 2)
-        self.assertNotIn("Mayabu", msgs[0]["content"])
-
-    def test_coding_question(self):
-        _, cat = build_messages(CTX, "Explain a stack and its time complexity")
-        self.assertEqual(cat, "coding")
-
-    def test_unknown_company_is_not_factual_context(self):
-        self.assertEqual(CTX["company"], "")
-        self.assertEqual(CTX["job"], "")
-
-    def test_unmatched_specific_project_not_first(self):
-        m, cat = build_messages(CTX, "Tell me about the weather app project you built")
-        self.assertEqual(cat, "project")
-        self.assertNotIn("PROJECT: Mayabu", m[0]["content"])
-
-    def test_coding_question_is_not_fake_followup(self):
-        h = [{"question": "Tell me about Mayabu", "answer": "A project.",
-              "category": "project"}]
-        self.assertEqual(classify_question("Why would you use a stack?", CTX, h), "coding")
-
-    def test_unrelated_subject_does_not_use_history(self):
-        self.assertFalse(is_followup_question("How does inheritance work?"))
+    def test_unrelated_subject_is_not_reference(self):
+        self.assertFalse(is_followup_question('How does inheritance work?'))
 
 
 class RequestEpochTests(unittest.TestCase):
@@ -166,7 +134,9 @@ class OllamaStreamTests(unittest.TestCase):
         ]
         tokens = []
         with patch("ollama_client.requests.post", return_value=response) as post:
-            answer, _ = c.chat_stream([], tokens.append, max_tokens=300)
+            answer, metrics = c.chat_stream([], tokens.append, max_tokens=300)
+            self.assertGreaterEqual(metrics["first_sentence_seconds"], metrics["first_token_seconds"])
+            self.assertLessEqual(metrics["first_sentence_seconds"], metrics["generation_seconds"])
             self.assertEqual(answer, "Hello world.")
             self.assertEqual(tokens, ["Hello ", "world."])
             self.assertEqual(post.call_args.kwargs["json"]["options"]["num_predict"], 300)

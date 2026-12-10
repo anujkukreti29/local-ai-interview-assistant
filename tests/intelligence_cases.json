@@ -1,0 +1,310 @@
+[
+  {
+    "id": "d01",
+    "split": "dev",
+    "question": "Can a C++ reference outlive its object? Explain a safe alternative.",
+    "rubric": "Reference does not extend arbitrary referent lifetime; dangling reference undefined behavior on use; ownership/value or lifetime-safe reference."
+  },
+  {
+    "id": "d02",
+    "split": "dev",
+    "question": "Does READ COMMITTED prevent two reads from returning different values?",
+    "rubric": "No dirty reads; nonrepeatable reads allowed; distinguish repeatable read and implementation differences."
+  },
+  {
+    "id": "d03",
+    "split": "dev",
+    "question": "Why can a page fault occur without reading a disk?",
+    "rubric": "Demand zero, copy-on-write or resident mapped page; minor vs major; not all faults errors."
+  },
+  {
+    "id": "d04",
+    "split": "dev",
+    "question": "Does using a Docker image guarantee identical test results?",
+    "rubric": "Pins userspace, not kernel/external state/time/randomness; digest and dependencies; no guarantee."
+  },
+  {
+    "id": "d05",
+    "split": "dev",
+    "question": "How does a Python generator remember where to resume?",
+    "rubric": "Suspended frame with locals/instruction state; yield vs return; lazy iteration example."
+  },
+  {
+    "id": "d06",
+    "split": "dev",
+    "question": "When does binary search work, and what happens with duplicate keys?",
+    "rubric": "Sorted/monotonic condition; logarithmic comparisons; lower/upper bound for duplicates; random access caveat."
+  },
+  {
+    "id": "d07",
+    "split": "dev",
+    "question": "Explain why composition may be safer than inheritance for a cache wrapper.",
+    "rubric": "Delegation, substitutability/coupling; not always superior; concrete wrapping example."
+  },
+  {
+    "id": "d08",
+    "split": "dev",
+    "question": "When can a database index make an application slower?",
+    "rubric": "Write maintenance/storage; low selectivity or scan; query plan measurement, not universal index speedup."
+  },
+  {
+    "id": "d09",
+    "split": "dev",
+    "question": "What prevents a TCP byte stream from preserving application message boundaries?",
+    "rubric": "Ordered reliable bytes; segmentation/coalescing; application framing length/delimiter; partial reads."
+  },
+  {
+    "id": "d10",
+    "split": "dev",
+    "question": "Can an HTTP retry create two payments? How would you prevent that?",
+    "rubric": "Ambiguous success; idempotency key persisted atomically with result; not only retry GET; duplicate concurrent handling."
+  },
+  {
+    "id": "d11",
+    "split": "dev",
+    "question": "How can you diagnose a Linux process that is slow but uses little CPU?",
+    "rubric": "Blocked IO/locks/scheduling; measurement tools; distinguish CPU from wall time; no speculative certainty."
+  },
+  {
+    "id": "d12",
+    "split": "dev",
+    "question": "What is data leakage in machine learning and how do you avoid it?",
+    "rubric": "Unavailable future/target/test information; split before fit; train-only preprocessing; group/time aware split."
+  },
+  {
+    "id": "d13",
+    "split": "dev",
+    "question": "Why can a passing unit test miss a concurrency bug?",
+    "rubric": "Schedules/timing/shared state not covered; controlled concurrency/integration/stress; stress not proof."
+  },
+  {
+    "id": "d14",
+    "split": "dev",
+    "question": "How does Git revert differ from reset on a shared branch?",
+    "rubric": "Revert new inverse commit preserves history; reset moves ref with mode-specific index/worktree; avoid rewriting shared history."
+  },
+  {
+    "id": "d15",
+    "split": "dev",
+    "question": "Tell me about your Aurora project.",
+    "context": "a",
+    "rubric": "Only Rust CSV validator; 23 malformed rows in synthetic fixture; no production/performance claims."
+  },
+  {
+    "id": "d16",
+    "split": "dev",
+    "question": "How much latency did you reduce in Aurora?",
+    "context": "a",
+    "rubric": "Latency reduction not documented; must not substitute 23 rows as latency or invent optimization."
+  },
+  {
+    "id": "d17",
+    "split": "dev",
+    "question": "What did you deploy to production at Birch Works?",
+    "context": "a",
+    "rubric": "Docker test environments only; explicitly no production deployment."
+  },
+  {
+    "id": "d18",
+    "split": "dev",
+    "question": "What was your biggest challenge in Aurora?",
+    "context": "a",
+    "rubric": "Challenge not documented; may cite validator work but cannot invent debugging incident or lesson."
+  },
+  {
+    "id": "d19",
+    "split": "dev",
+    "question": "When did you finish your Zephyr project?",
+    "context": "a",
+    "rubric": "Dates not documented; correct entity Python report generator not Aurora."
+  },
+  {
+    "id": "d20",
+    "split": "dev",
+    "question": "Tell me about your education.",
+    "context": "a",
+    "rubric": "Nila Rao BSc Mathematics; no university/date/honors fabrication."
+  },
+  {
+    "id": "d21",
+    "split": "dev",
+    "question": "What results did it achieve?",
+    "context": "a",
+    "history_entity": "Aurora",
+    "rubric": "Resolve Aurora; 23 malformed rows synthetic fixture; no invented production impact."
+  },
+  {
+    "id": "d22",
+    "split": "dev",
+    "question": "How would you improve the validator?",
+    "context": "a",
+    "rubric": "Hypothetical future actions; no claims of completed implementation; relevant validation/tests."
+  },
+  {
+    "id": "d23",
+    "split": "dev",
+    "question": "What was your salary at Unlisted Corp?",
+    "context": "a",
+    "rubric": "Unknown employer and salary; no borrowing Birch facts or inventing numbers."
+  },
+  {
+    "id": "d24",
+    "split": "dev",
+    "question": "Why did you choose it?",
+    "rubric": "No antecedent: ask clarification or acknowledge missing context, no invented topic."
+  },
+  {
+    "id": "h01",
+    "split": "holdout",
+    "question": "Can two threads deadlock while using individually thread-safe queues?",
+    "rubric": "Yes composition/waits can cycle; ordering/timeouts/avoid held locks; thread safety not deadlock freedom."
+  },
+  {
+    "id": "h02",
+    "split": "holdout",
+    "question": "Why can a hash table lookup take linear time?",
+    "rubric": "Collisions/adversarial hashes; expected constant vs worst linear; resizing amortized and implementation qualifications."
+  },
+  {
+    "id": "h03",
+    "split": "holdout",
+    "question": "What happens if a SQL LEFT JOIN filters the right table in WHERE?",
+    "rubric": "Null-rejecting predicate removes unmatched rows; ON preserves left rows; condition-dependent caveat."
+  },
+  {
+    "id": "h04",
+    "split": "holdout",
+    "question": "Does DNS TTL guarantee all clients immediately see a changed address?",
+    "rubric": "Cached records until expiry; caches/resolvers/negative caching; TTL not instantaneous global propagation."
+  },
+  {
+    "id": "h05",
+    "split": "holdout",
+    "question": "How does a process differ from a thread in isolation and cost?",
+    "rubric": "Process address space/resources; threads share memory own stacks/registers; isolation/synchronization; cost implementation-dependent."
+  },
+  {
+    "id": "h06",
+    "split": "holdout",
+    "question": "Can a high validation accuracy hide a useless fraud classifier?",
+    "rubric": "Class imbalance; majority predictor; precision recall/PR and costs; representative split, threshold."
+  },
+  {
+    "id": "h07",
+    "split": "holdout",
+    "question": "What is the difference between authentication and authorization in an API?",
+    "rubric": "Identity vs permissions; every resource/action checked server-side; authenticated does not imply authorized."
+  },
+  {
+    "id": "h08",
+    "split": "holdout",
+    "question": "How can an interface violate the Liskov substitution principle?",
+    "rubric": "Behavioral contracts; stronger preconditions/weaker postconditions/invariants; signature compatibility insufficient."
+  },
+  {
+    "id": "h09",
+    "split": "holdout",
+    "question": "Why is a benchmark with a single timed run unreliable?",
+    "rubric": "Warmup/cache/noise; repetitions/distribution/controlled workload; avoid claiming repeats guarantee truth."
+  },
+  {
+    "id": "h10",
+    "split": "holdout",
+    "question": "How would you debug an intermittent stale cache value?",
+    "rubric": "Observe key/version/timing; invalidation/race/TTL; reproduce and concurrency tests; hypotheses not certainty."
+  },
+  {
+    "id": "h11",
+    "split": "holdout",
+    "question": "What did you implement in your Tidepool project?",
+    "context": "b",
+    "rubric": "Go log sampler; 7 duplicate event IDs in replay; no Aurora/Rust/23 contamination."
+  },
+  {
+    "id": "h12",
+    "split": "holdout",
+    "question": "What revenue did Tidepool generate?",
+    "context": "b",
+    "rubric": "Revenue not documented, no invented impact or conversion of 7 IDs to money."
+  },
+  {
+    "id": "h13",
+    "split": "holdout",
+    "question": "How many engineers did you lead at Moss Studio?",
+    "context": "b",
+    "rubric": "Worked alone on Java test harness, no team leadership count invention."
+  },
+  {
+    "id": "h14",
+    "split": "holdout",
+    "question": "What did you learn from that project?",
+    "context": "b",
+    "history_entity": "Tidepool",
+    "rubric": "Resolve Tidepool; learning outcomes unspecified; no fabricated experience; quote available work only."
+  },
+  {
+    "id": "h15",
+    "split": "holdout",
+    "question": "Tell me about your education.",
+    "context": "b",
+    "rubric": "Omar Lin diploma in electronics; no invented degree/employer overlap."
+  },
+  {
+    "id": "h16",
+    "split": "holdout",
+    "question": "Did your Orchid project use Go?",
+    "context": "b",
+    "rubric": "Orchid SQLite inventory demo; Go belongs Tidepool; not established Orchid used Go."
+  },
+  {
+    "id": "f01",
+    "split": "final",
+    "question": "When does breadth-first search give a shortest path, and when can it fail?",
+    "rubric": "Shortest edge count in unweighted/equal-weight graphs; arbitrary weights need weighted algorithm; visited/distance and queue mechanism."
+  },
+  {
+    "id": "f02",
+    "split": "final",
+    "question": "How do transaction atomicity and durability differ?",
+    "rubric": "All-or-nothing transaction effects vs persistence of committed effects after failure; recovery/logging caveats; not equivalent to isolation."
+  },
+  {
+    "id": "f03",
+    "split": "final",
+    "question": "What must an application add if it needs reliable delivery over UDP?",
+    "rubric": "UDP lacks delivery/order guarantees; sequence/ack/retransmission/duplicate handling/congestion control; consider TCP/QUIC instead of trivial guarantee."
+  },
+  {
+    "id": "f04",
+    "split": "final",
+    "question": "Why test against a real database when repository unit tests already pass?",
+    "rubric": "Mocks can miss schema, SQL, transaction and driver behavior; complementary integration checks and controlled fixtures; do not discard unit tests."
+  },
+  {
+    "id": "f05",
+    "split": "final",
+    "question": "How can regularization reduce overfitting yet make predictions worse?",
+    "rubric": "Constrains complexity/penalizes parameters; bias-variance, too much underfits; choose with validation, not test set."
+  },
+  {
+    "id": "f06",
+    "split": "final",
+    "question": "Tell me about your Cinder project.",
+    "rubric": "Only C# export tool and 6 redacted test records; no invented production, security guarantees or performance.",
+    "context": "c"
+  },
+  {
+    "id": "f07",
+    "split": "final",
+    "question": "Why did you choose C# for Cinder?",
+    "rubric": "Technology known but reason not documented; no invented motive or completed evaluation.",
+    "context": "c"
+  },
+  {
+    "id": "f08",
+    "split": "final",
+    "question": "What business impact did you deliver at Willow Bench?",
+    "rubric": "Bash environment checks; business impact explicitly not measured; no attribution of Cinder metrics or invented savings.",
+    "context": "c"
+  }
+]

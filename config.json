@@ -22,6 +22,7 @@
   "enable_live_preview": true,
   "pause_previews_while_answering": true,
   "overlay": {
+    "auto_start": true,
     "enabled": false,
     "opacity": 0.88,
     "width": 1279,
@@ -30,7 +31,7 @@
     "y": 39,
     "font_size": 18,
     "always_on_top": true,
-    "capture_privacy": false,
+    "capture_privacy": true,
     "show_question": true,
     "compact_mode": false
   }

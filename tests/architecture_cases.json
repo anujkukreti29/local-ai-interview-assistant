@@ -1,0 +1,2810 @@
+[
+  {
+    "id": "case-001",
+    "split": "development",
+    "question": "What is the mechanism behind Python generators?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-002",
+    "split": "development",
+    "question": "Explain the tradeoffs of Python generators.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-003",
+    "split": "development",
+    "question": "Compare two approaches to Python generators.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-004",
+    "split": "development",
+    "question": "How would you investigate Python generators?",
+    "intent": "hypothetical",
+    "route": "hypothetical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-005",
+    "split": "development",
+    "question": "What is the mechanism behind C++ references?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-006",
+    "split": "development",
+    "question": "Explain the tradeoffs of C++ references.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-007",
+    "split": "development",
+    "question": "Compare two approaches to C++ references.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-008",
+    "split": "development",
+    "question": "How would you investigate C++ references?",
+    "intent": "hypothetical",
+    "route": "hypothetical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-009",
+    "split": "development",
+    "question": "What is the mechanism behind encapsulation?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-010",
+    "split": "development",
+    "question": "Explain the tradeoffs of encapsulation.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-011",
+    "split": "development",
+    "question": "Compare two approaches to encapsulation.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-012",
+    "split": "development",
+    "question": "How would you investigate encapsulation?",
+    "intent": "hypothetical",
+    "route": "hypothetical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-013",
+    "split": "development",
+    "question": "What is the mechanism behind binary search trees?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-014",
+    "split": "development",
+    "question": "Explain the tradeoffs of binary search trees.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-015",
+    "split": "development",
+    "question": "Compare two approaches to binary search trees.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-016",
+    "split": "development",
+    "question": "How would you investigate binary search trees?",
+    "intent": "hypothetical",
+    "route": "hypothetical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-017",
+    "split": "development",
+    "question": "What is the mechanism behind SQL transactions?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-018",
+    "split": "development",
+    "question": "Explain the tradeoffs of SQL transactions.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-019",
+    "split": "development",
+    "question": "Compare two approaches to SQL transactions.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-020",
+    "split": "development",
+    "question": "How would you investigate SQL transactions?",
+    "intent": "hypothetical",
+    "route": "hypothetical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-021",
+    "split": "development",
+    "question": "What is the mechanism behind database indexes?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-022",
+    "split": "development",
+    "question": "Explain the tradeoffs of database indexes.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-023",
+    "split": "development",
+    "question": "Compare two approaches to database indexes.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-024",
+    "split": "development",
+    "question": "How would you investigate database indexes?",
+    "intent": "hypothetical",
+    "route": "hypothetical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-025",
+    "split": "development",
+    "question": "What is the mechanism behind virtual memory?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-026",
+    "split": "development",
+    "question": "Explain the tradeoffs of virtual memory.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-027",
+    "split": "development",
+    "question": "Compare two approaches to virtual memory.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-028",
+    "split": "development",
+    "question": "How would you investigate virtual memory?",
+    "intent": "hypothetical",
+    "route": "hypothetical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-029",
+    "split": "development",
+    "question": "What is the mechanism behind thread synchronization?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-030",
+    "split": "development",
+    "question": "Explain the tradeoffs of thread synchronization.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-031",
+    "split": "development",
+    "question": "Compare two approaches to thread synchronization.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-032",
+    "split": "development",
+    "question": "How would you investigate thread synchronization?",
+    "intent": "hypothetical",
+    "route": "hypothetical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-033",
+    "split": "development",
+    "question": "What is the mechanism behind TCP congestion control?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-034",
+    "split": "development",
+    "question": "Explain the tradeoffs of TCP congestion control.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-035",
+    "split": "development",
+    "question": "Compare two approaches to TCP congestion control.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-036",
+    "split": "development",
+    "question": "How would you investigate TCP congestion control?",
+    "intent": "hypothetical",
+    "route": "hypothetical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-037",
+    "split": "development",
+    "question": "What is the mechanism behind DNS caching?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-038",
+    "split": "development",
+    "question": "Explain the tradeoffs of DNS caching.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-039",
+    "split": "development",
+    "question": "Compare two approaches to DNS caching.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-040",
+    "split": "development",
+    "question": "How would you investigate DNS caching?",
+    "intent": "hypothetical",
+    "route": "hypothetical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-041",
+    "split": "development",
+    "question": "What is the mechanism behind unit testing?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-042",
+    "split": "development",
+    "question": "Explain the tradeoffs of unit testing.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-043",
+    "split": "development",
+    "question": "Compare two approaches to unit testing.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-044",
+    "split": "development",
+    "question": "How would you investigate unit testing?",
+    "intent": "hypothetical",
+    "route": "hypothetical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-045",
+    "split": "development",
+    "question": "What is the mechanism behind debugging race conditions?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-046",
+    "split": "development",
+    "question": "Explain the tradeoffs of debugging race conditions.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-047",
+    "split": "development",
+    "question": "Compare two approaches to debugging race conditions.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-048",
+    "split": "development",
+    "question": "How would you investigate debugging race conditions?",
+    "intent": "hypothetical",
+    "route": "hypothetical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-049",
+    "split": "development",
+    "question": "What is the mechanism behind Docker image layers?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-050",
+    "split": "development",
+    "question": "Explain the tradeoffs of Docker image layers.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-051",
+    "split": "development",
+    "question": "Compare two approaches to Docker image layers.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-052",
+    "split": "development",
+    "question": "How would you investigate Docker image layers?",
+    "intent": "hypothetical",
+    "route": "hypothetical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-053",
+    "split": "development",
+    "question": "What is the mechanism behind Linux permissions?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-054",
+    "split": "development",
+    "question": "Explain the tradeoffs of Linux permissions.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-055",
+    "split": "development",
+    "question": "Compare two approaches to Linux permissions.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-056",
+    "split": "development",
+    "question": "How would you investigate Linux permissions?",
+    "intent": "hypothetical",
+    "route": "hypothetical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-057",
+    "split": "holdout",
+    "question": "What is the mechanism behind REST API idempotency?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-058",
+    "split": "holdout",
+    "question": "Explain the tradeoffs of REST API idempotency.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-059",
+    "split": "holdout",
+    "question": "Compare two approaches to REST API idempotency.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-060",
+    "split": "holdout",
+    "question": "How would you investigate REST API idempotency?",
+    "intent": "hypothetical",
+    "route": "hypothetical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-061",
+    "split": "holdout",
+    "question": "What is the mechanism behind machine learning overfitting?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-062",
+    "split": "holdout",
+    "question": "Explain the tradeoffs of machine learning overfitting.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-063",
+    "split": "holdout",
+    "question": "Compare two approaches to machine learning overfitting.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-064",
+    "split": "holdout",
+    "question": "How would you investigate machine learning overfitting?",
+    "intent": "hypothetical",
+    "route": "hypothetical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-065",
+    "split": "holdout",
+    "question": "What is the mechanism behind evaluation leakage?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-066",
+    "split": "holdout",
+    "question": "Explain the tradeoffs of evaluation leakage.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-067",
+    "split": "holdout",
+    "question": "Compare two approaches to evaluation leakage.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-068",
+    "split": "holdout",
+    "question": "How would you investigate evaluation leakage?",
+    "intent": "hypothetical",
+    "route": "hypothetical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-069",
+    "split": "holdout",
+    "question": "What is the mechanism behind benchmark reproducibility?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-070",
+    "split": "holdout",
+    "question": "Explain the tradeoffs of benchmark reproducibility.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-071",
+    "split": "holdout",
+    "question": "Compare two approaches to benchmark reproducibility.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-072",
+    "split": "holdout",
+    "question": "How would you investigate benchmark reproducibility?",
+    "intent": "hypothetical",
+    "route": "hypothetical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-073",
+    "split": "holdout",
+    "question": "What is the mechanism behind agent tool failures?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-074",
+    "split": "holdout",
+    "question": "Explain the tradeoffs of agent tool failures.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-075",
+    "split": "holdout",
+    "question": "Compare two approaches to agent tool failures.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-076",
+    "split": "holdout",
+    "question": "How would you investigate agent tool failures?",
+    "intent": "hypothetical",
+    "route": "hypothetical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-077",
+    "split": "holdout",
+    "question": "What is the mechanism behind distributed consensus?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-078",
+    "split": "holdout",
+    "question": "Explain the tradeoffs of distributed consensus.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-079",
+    "split": "holdout",
+    "question": "Compare two approaches to distributed consensus.",
+    "intent": "technical",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-080",
+    "split": "holdout",
+    "question": "How would you investigate distributed consensus?",
+    "intent": "hypothetical",
+    "route": "hypothetical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-081",
+    "split": "development",
+    "question": "Tell me about your Lantern project",
+    "intent": "project",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Mira\nEDUCATION: Physics",
+      "projects": "PROJECT: Lantern\nTools: Python, Docker\nResult: 11 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Cedar Labs\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Cedar Labs\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Lantern"
+    ]
+  },
+  {
+    "id": "case-082",
+    "split": "development",
+    "question": "How did you use Docker in Lantern?",
+    "intent": "project",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Mira\nEDUCATION: Physics",
+      "projects": "PROJECT: Lantern\nTools: Python, Docker\nResult: 11 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Cedar Labs\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Cedar Labs\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Lantern"
+    ]
+  },
+  {
+    "id": "case-083",
+    "split": "development",
+    "question": "What did you do at Cedar Labs?",
+    "intent": "internship",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Mira\nEDUCATION: Physics",
+      "projects": "PROJECT: Lantern\nTools: Python, Docker\nResult: 11 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Cedar Labs\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Cedar Labs\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Cedar Labs"
+    ]
+  },
+  {
+    "id": "case-084",
+    "split": "development",
+    "question": "How did you use SQL at Cedar Labs?",
+    "intent": "internship",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Mira\nEDUCATION: Physics",
+      "projects": "PROJECT: Lantern\nTools: Python, Docker\nResult: 11 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Cedar Labs\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Cedar Labs\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Cedar Labs"
+    ]
+  },
+  {
+    "id": "case-085",
+    "split": "development",
+    "question": "Tell me about your education",
+    "intent": "profile",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Mira\nEDUCATION: Physics",
+      "projects": "PROJECT: Lantern\nTools: Python, Docker\nResult: 11 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Cedar Labs\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Cedar Labs\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "candidate"
+    ]
+  },
+  {
+    "id": "case-086",
+    "split": "development",
+    "question": "Introduce yourself",
+    "intent": "introduction",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Mira\nEDUCATION: Physics",
+      "projects": "PROJECT: Lantern\nTools: Python, Docker\nResult: 11 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Cedar Labs\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Cedar Labs\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "candidate"
+    ]
+  },
+  {
+    "id": "case-087",
+    "split": "development",
+    "question": "Why this role?",
+    "intent": "role",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Mira\nEDUCATION: Physics",
+      "projects": "PROJECT: Lantern\nTools: Python, Docker\nResult: 11 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Cedar Labs\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Cedar Labs\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-088",
+    "split": "development",
+    "question": "Why this company?",
+    "intent": "company",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Mira\nEDUCATION: Physics",
+      "projects": "PROJECT: Lantern\nTools: Python, Docker\nResult: 11 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Cedar Labs\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Cedar Labs\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-089",
+    "split": "development",
+    "question": "How did you implement it?",
+    "intent": "followup",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Mira\nEDUCATION: Physics",
+      "projects": "PROJECT: Lantern\nTools: Python, Docker\nResult: 11 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Cedar Labs\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Cedar Labs\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Lantern project",
+        "category": "project",
+        "active_entity": "Lantern",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": [
+      "Lantern"
+    ]
+  },
+  {
+    "id": "case-090",
+    "split": "development",
+    "question": "What is virtual memory?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {
+      "profile": "NAME: Mira\nEDUCATION: Physics",
+      "projects": "PROJECT: Lantern\nTools: Python, Docker\nResult: 11 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Cedar Labs\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Cedar Labs\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Lantern project",
+        "category": "project",
+        "active_entity": "Lantern",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": []
+  },
+  {
+    "id": "case-091",
+    "split": "development",
+    "question": "Please open that folder",
+    "intent": "demonstration",
+    "route": "action",
+    "context": {
+      "profile": "NAME: Mira\nEDUCATION: Physics",
+      "projects": "PROJECT: Lantern\nTools: Python, Docker\nResult: 11 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Cedar Labs\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Cedar Labs\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Lantern project",
+        "category": "project",
+        "active_entity": "Lantern",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": []
+  },
+  {
+    "id": "case-092",
+    "split": "development",
+    "question": "What about that earlier decision?",
+    "intent": "followup",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Mira\nEDUCATION: Physics",
+      "projects": "PROJECT: Lantern\nTools: Python, Docker\nResult: 11 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Cedar Labs\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Cedar Labs\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Lantern project",
+        "category": "project",
+        "active_entity": "Lantern",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": [
+      "Lantern"
+    ]
+  },
+  {
+    "id": "case-093",
+    "split": "development",
+    "question": "Tell me about your Tidal project",
+    "intent": "project",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Owen\nEDUCATION: History",
+      "projects": "PROJECT: Tidal\nTools: Python, Docker\nResult: 12 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Juniper Works\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Juniper Works\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Tidal"
+    ]
+  },
+  {
+    "id": "case-094",
+    "split": "development",
+    "question": "How did you use Docker in Tidal?",
+    "intent": "project",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Owen\nEDUCATION: History",
+      "projects": "PROJECT: Tidal\nTools: Python, Docker\nResult: 12 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Juniper Works\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Juniper Works\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Tidal"
+    ]
+  },
+  {
+    "id": "case-095",
+    "split": "development",
+    "question": "What did you do at Juniper Works?",
+    "intent": "internship",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Owen\nEDUCATION: History",
+      "projects": "PROJECT: Tidal\nTools: Python, Docker\nResult: 12 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Juniper Works\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Juniper Works\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Juniper Works"
+    ]
+  },
+  {
+    "id": "case-096",
+    "split": "development",
+    "question": "How did you use SQL at Juniper Works?",
+    "intent": "internship",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Owen\nEDUCATION: History",
+      "projects": "PROJECT: Tidal\nTools: Python, Docker\nResult: 12 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Juniper Works\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Juniper Works\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Juniper Works"
+    ]
+  },
+  {
+    "id": "case-097",
+    "split": "development",
+    "question": "Tell me about your education",
+    "intent": "profile",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Owen\nEDUCATION: History",
+      "projects": "PROJECT: Tidal\nTools: Python, Docker\nResult: 12 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Juniper Works\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Juniper Works\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "candidate"
+    ]
+  },
+  {
+    "id": "case-098",
+    "split": "development",
+    "question": "Introduce yourself",
+    "intent": "introduction",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Owen\nEDUCATION: History",
+      "projects": "PROJECT: Tidal\nTools: Python, Docker\nResult: 12 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Juniper Works\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Juniper Works\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "candidate"
+    ]
+  },
+  {
+    "id": "case-099",
+    "split": "development",
+    "question": "Why this role?",
+    "intent": "role",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Owen\nEDUCATION: History",
+      "projects": "PROJECT: Tidal\nTools: Python, Docker\nResult: 12 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Juniper Works\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Juniper Works\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-100",
+    "split": "development",
+    "question": "Why this company?",
+    "intent": "company",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Owen\nEDUCATION: History",
+      "projects": "PROJECT: Tidal\nTools: Python, Docker\nResult: 12 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Juniper Works\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Juniper Works\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-101",
+    "split": "development",
+    "question": "How did you implement it?",
+    "intent": "followup",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Owen\nEDUCATION: History",
+      "projects": "PROJECT: Tidal\nTools: Python, Docker\nResult: 12 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Juniper Works\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Juniper Works\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Tidal project",
+        "category": "project",
+        "active_entity": "Tidal",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": [
+      "Tidal"
+    ]
+  },
+  {
+    "id": "case-102",
+    "split": "development",
+    "question": "What is virtual memory?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {
+      "profile": "NAME: Owen\nEDUCATION: History",
+      "projects": "PROJECT: Tidal\nTools: Python, Docker\nResult: 12 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Juniper Works\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Juniper Works\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Tidal project",
+        "category": "project",
+        "active_entity": "Tidal",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": []
+  },
+  {
+    "id": "case-103",
+    "split": "development",
+    "question": "Please open that folder",
+    "intent": "demonstration",
+    "route": "action",
+    "context": {
+      "profile": "NAME: Owen\nEDUCATION: History",
+      "projects": "PROJECT: Tidal\nTools: Python, Docker\nResult: 12 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Juniper Works\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Juniper Works\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Tidal project",
+        "category": "project",
+        "active_entity": "Tidal",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": []
+  },
+  {
+    "id": "case-104",
+    "split": "development",
+    "question": "What about that earlier decision?",
+    "intent": "followup",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Owen\nEDUCATION: History",
+      "projects": "PROJECT: Tidal\nTools: Python, Docker\nResult: 12 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Juniper Works\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Juniper Works\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Tidal project",
+        "category": "project",
+        "active_entity": "Tidal",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": [
+      "Tidal"
+    ]
+  },
+  {
+    "id": "case-105",
+    "split": "development",
+    "question": "Tell me about your Quartz project",
+    "intent": "project",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Leela\nEDUCATION: Mathematics",
+      "projects": "PROJECT: Quartz\nTools: Python, Docker\nResult: 13 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Alder Systems\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Alder Systems\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Quartz"
+    ]
+  },
+  {
+    "id": "case-106",
+    "split": "development",
+    "question": "How did you use Docker in Quartz?",
+    "intent": "project",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Leela\nEDUCATION: Mathematics",
+      "projects": "PROJECT: Quartz\nTools: Python, Docker\nResult: 13 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Alder Systems\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Alder Systems\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Quartz"
+    ]
+  },
+  {
+    "id": "case-107",
+    "split": "development",
+    "question": "What did you do at Alder Systems?",
+    "intent": "internship",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Leela\nEDUCATION: Mathematics",
+      "projects": "PROJECT: Quartz\nTools: Python, Docker\nResult: 13 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Alder Systems\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Alder Systems\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Alder Systems"
+    ]
+  },
+  {
+    "id": "case-108",
+    "split": "development",
+    "question": "How did you use SQL at Alder Systems?",
+    "intent": "internship",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Leela\nEDUCATION: Mathematics",
+      "projects": "PROJECT: Quartz\nTools: Python, Docker\nResult: 13 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Alder Systems\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Alder Systems\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Alder Systems"
+    ]
+  },
+  {
+    "id": "case-109",
+    "split": "development",
+    "question": "Tell me about your education",
+    "intent": "profile",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Leela\nEDUCATION: Mathematics",
+      "projects": "PROJECT: Quartz\nTools: Python, Docker\nResult: 13 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Alder Systems\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Alder Systems\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "candidate"
+    ]
+  },
+  {
+    "id": "case-110",
+    "split": "development",
+    "question": "Introduce yourself",
+    "intent": "introduction",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Leela\nEDUCATION: Mathematics",
+      "projects": "PROJECT: Quartz\nTools: Python, Docker\nResult: 13 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Alder Systems\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Alder Systems\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "candidate"
+    ]
+  },
+  {
+    "id": "case-111",
+    "split": "development",
+    "question": "Why this role?",
+    "intent": "role",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Leela\nEDUCATION: Mathematics",
+      "projects": "PROJECT: Quartz\nTools: Python, Docker\nResult: 13 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Alder Systems\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Alder Systems\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-112",
+    "split": "development",
+    "question": "Why this company?",
+    "intent": "company",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Leela\nEDUCATION: Mathematics",
+      "projects": "PROJECT: Quartz\nTools: Python, Docker\nResult: 13 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Alder Systems\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Alder Systems\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-113",
+    "split": "development",
+    "question": "How did you implement it?",
+    "intent": "followup",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Leela\nEDUCATION: Mathematics",
+      "projects": "PROJECT: Quartz\nTools: Python, Docker\nResult: 13 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Alder Systems\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Alder Systems\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Quartz project",
+        "category": "project",
+        "active_entity": "Quartz",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": [
+      "Quartz"
+    ]
+  },
+  {
+    "id": "case-114",
+    "split": "development",
+    "question": "What is virtual memory?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {
+      "profile": "NAME: Leela\nEDUCATION: Mathematics",
+      "projects": "PROJECT: Quartz\nTools: Python, Docker\nResult: 13 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Alder Systems\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Alder Systems\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Quartz project",
+        "category": "project",
+        "active_entity": "Quartz",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": []
+  },
+  {
+    "id": "case-115",
+    "split": "development",
+    "question": "Please open that folder",
+    "intent": "demonstration",
+    "route": "action",
+    "context": {
+      "profile": "NAME: Leela\nEDUCATION: Mathematics",
+      "projects": "PROJECT: Quartz\nTools: Python, Docker\nResult: 13 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Alder Systems\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Alder Systems\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Quartz project",
+        "category": "project",
+        "active_entity": "Quartz",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": []
+  },
+  {
+    "id": "case-116",
+    "split": "development",
+    "question": "What about that earlier decision?",
+    "intent": "followup",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Leela\nEDUCATION: Mathematics",
+      "projects": "PROJECT: Quartz\nTools: Python, Docker\nResult: 13 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Alder Systems\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Alder Systems\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Quartz project",
+        "category": "project",
+        "active_entity": "Quartz",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": [
+      "Quartz"
+    ]
+  },
+  {
+    "id": "case-117",
+    "split": "development",
+    "question": "Tell me about your Ember project",
+    "intent": "project",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Noor\nEDUCATION: Chemistry",
+      "projects": "PROJECT: Ember\nTools: Python, Docker\nResult: 14 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Willow Research\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Willow Research\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Ember"
+    ]
+  },
+  {
+    "id": "case-118",
+    "split": "development",
+    "question": "How did you use Docker in Ember?",
+    "intent": "project",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Noor\nEDUCATION: Chemistry",
+      "projects": "PROJECT: Ember\nTools: Python, Docker\nResult: 14 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Willow Research\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Willow Research\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Ember"
+    ]
+  },
+  {
+    "id": "case-119",
+    "split": "development",
+    "question": "What did you do at Willow Research?",
+    "intent": "internship",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Noor\nEDUCATION: Chemistry",
+      "projects": "PROJECT: Ember\nTools: Python, Docker\nResult: 14 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Willow Research\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Willow Research\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Willow Research"
+    ]
+  },
+  {
+    "id": "case-120",
+    "split": "development",
+    "question": "How did you use SQL at Willow Research?",
+    "intent": "internship",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Noor\nEDUCATION: Chemistry",
+      "projects": "PROJECT: Ember\nTools: Python, Docker\nResult: 14 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Willow Research\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Willow Research\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Willow Research"
+    ]
+  },
+  {
+    "id": "case-121",
+    "split": "development",
+    "question": "Tell me about your education",
+    "intent": "profile",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Noor\nEDUCATION: Chemistry",
+      "projects": "PROJECT: Ember\nTools: Python, Docker\nResult: 14 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Willow Research\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Willow Research\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "candidate"
+    ]
+  },
+  {
+    "id": "case-122",
+    "split": "development",
+    "question": "Introduce yourself",
+    "intent": "introduction",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Noor\nEDUCATION: Chemistry",
+      "projects": "PROJECT: Ember\nTools: Python, Docker\nResult: 14 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Willow Research\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Willow Research\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "candidate"
+    ]
+  },
+  {
+    "id": "case-123",
+    "split": "development",
+    "question": "Why this role?",
+    "intent": "role",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Noor\nEDUCATION: Chemistry",
+      "projects": "PROJECT: Ember\nTools: Python, Docker\nResult: 14 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Willow Research\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Willow Research\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-124",
+    "split": "development",
+    "question": "Why this company?",
+    "intent": "company",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Noor\nEDUCATION: Chemistry",
+      "projects": "PROJECT: Ember\nTools: Python, Docker\nResult: 14 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Willow Research\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Willow Research\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-125",
+    "split": "development",
+    "question": "How did you implement it?",
+    "intent": "followup",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Noor\nEDUCATION: Chemistry",
+      "projects": "PROJECT: Ember\nTools: Python, Docker\nResult: 14 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Willow Research\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Willow Research\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Ember project",
+        "category": "project",
+        "active_entity": "Ember",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": [
+      "Ember"
+    ]
+  },
+  {
+    "id": "case-126",
+    "split": "development",
+    "question": "What is virtual memory?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {
+      "profile": "NAME: Noor\nEDUCATION: Chemistry",
+      "projects": "PROJECT: Ember\nTools: Python, Docker\nResult: 14 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Willow Research\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Willow Research\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Ember project",
+        "category": "project",
+        "active_entity": "Ember",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": []
+  },
+  {
+    "id": "case-127",
+    "split": "development",
+    "question": "Please open that folder",
+    "intent": "demonstration",
+    "route": "action",
+    "context": {
+      "profile": "NAME: Noor\nEDUCATION: Chemistry",
+      "projects": "PROJECT: Ember\nTools: Python, Docker\nResult: 14 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Willow Research\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Willow Research\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Ember project",
+        "category": "project",
+        "active_entity": "Ember",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": []
+  },
+  {
+    "id": "case-128",
+    "split": "development",
+    "question": "What about that earlier decision?",
+    "intent": "followup",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Noor\nEDUCATION: Chemistry",
+      "projects": "PROJECT: Ember\nTools: Python, Docker\nResult: 14 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Willow Research\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Willow Research\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Ember project",
+        "category": "project",
+        "active_entity": "Ember",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": [
+      "Ember"
+    ]
+  },
+  {
+    "id": "case-129",
+    "split": "development",
+    "question": "Tell me about your Kestrel project",
+    "intent": "project",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Ivo\nEDUCATION: Design",
+      "projects": "PROJECT: Kestrel\nTools: Python, Docker\nResult: 15 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Birch Studio\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Birch Studio\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Kestrel"
+    ]
+  },
+  {
+    "id": "case-130",
+    "split": "development",
+    "question": "How did you use Docker in Kestrel?",
+    "intent": "project",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Ivo\nEDUCATION: Design",
+      "projects": "PROJECT: Kestrel\nTools: Python, Docker\nResult: 15 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Birch Studio\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Birch Studio\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Kestrel"
+    ]
+  },
+  {
+    "id": "case-131",
+    "split": "development",
+    "question": "What did you do at Birch Studio?",
+    "intent": "internship",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Ivo\nEDUCATION: Design",
+      "projects": "PROJECT: Kestrel\nTools: Python, Docker\nResult: 15 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Birch Studio\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Birch Studio\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Birch Studio"
+    ]
+  },
+  {
+    "id": "case-132",
+    "split": "development",
+    "question": "How did you use SQL at Birch Studio?",
+    "intent": "internship",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Ivo\nEDUCATION: Design",
+      "projects": "PROJECT: Kestrel\nTools: Python, Docker\nResult: 15 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Birch Studio\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Birch Studio\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Birch Studio"
+    ]
+  },
+  {
+    "id": "case-133",
+    "split": "development",
+    "question": "Tell me about your education",
+    "intent": "profile",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Ivo\nEDUCATION: Design",
+      "projects": "PROJECT: Kestrel\nTools: Python, Docker\nResult: 15 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Birch Studio\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Birch Studio\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "candidate"
+    ]
+  },
+  {
+    "id": "case-134",
+    "split": "development",
+    "question": "Introduce yourself",
+    "intent": "introduction",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Ivo\nEDUCATION: Design",
+      "projects": "PROJECT: Kestrel\nTools: Python, Docker\nResult: 15 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Birch Studio\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Birch Studio\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "candidate"
+    ]
+  },
+  {
+    "id": "case-135",
+    "split": "development",
+    "question": "Why this role?",
+    "intent": "role",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Ivo\nEDUCATION: Design",
+      "projects": "PROJECT: Kestrel\nTools: Python, Docker\nResult: 15 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Birch Studio\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Birch Studio\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-136",
+    "split": "development",
+    "question": "Why this company?",
+    "intent": "company",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Ivo\nEDUCATION: Design",
+      "projects": "PROJECT: Kestrel\nTools: Python, Docker\nResult: 15 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Birch Studio\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Birch Studio\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-137",
+    "split": "development",
+    "question": "How did you implement it?",
+    "intent": "followup",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Ivo\nEDUCATION: Design",
+      "projects": "PROJECT: Kestrel\nTools: Python, Docker\nResult: 15 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Birch Studio\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Birch Studio\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Kestrel project",
+        "category": "project",
+        "active_entity": "Kestrel",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": [
+      "Kestrel"
+    ]
+  },
+  {
+    "id": "case-138",
+    "split": "development",
+    "question": "What is virtual memory?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {
+      "profile": "NAME: Ivo\nEDUCATION: Design",
+      "projects": "PROJECT: Kestrel\nTools: Python, Docker\nResult: 15 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Birch Studio\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Birch Studio\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Kestrel project",
+        "category": "project",
+        "active_entity": "Kestrel",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": []
+  },
+  {
+    "id": "case-139",
+    "split": "development",
+    "question": "Please open that folder",
+    "intent": "demonstration",
+    "route": "action",
+    "context": {
+      "profile": "NAME: Ivo\nEDUCATION: Design",
+      "projects": "PROJECT: Kestrel\nTools: Python, Docker\nResult: 15 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Birch Studio\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Birch Studio\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Kestrel project",
+        "category": "project",
+        "active_entity": "Kestrel",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": []
+  },
+  {
+    "id": "case-140",
+    "split": "development",
+    "question": "What about that earlier decision?",
+    "intent": "followup",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Ivo\nEDUCATION: Design",
+      "projects": "PROJECT: Kestrel\nTools: Python, Docker\nResult: 15 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Birch Studio\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Birch Studio\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Kestrel project",
+        "category": "project",
+        "active_entity": "Kestrel",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": [
+      "Kestrel"
+    ]
+  },
+  {
+    "id": "case-141",
+    "split": "holdout",
+    "question": "Tell me about your Saffron project",
+    "intent": "project",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Rhea\nEDUCATION: Linguistics",
+      "projects": "PROJECT: Saffron\nTools: Python, Docker\nResult: 16 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Maple Analytics\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Maple Analytics\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Saffron"
+    ]
+  },
+  {
+    "id": "case-142",
+    "split": "holdout",
+    "question": "How did you use Docker in Saffron?",
+    "intent": "project",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Rhea\nEDUCATION: Linguistics",
+      "projects": "PROJECT: Saffron\nTools: Python, Docker\nResult: 16 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Maple Analytics\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Maple Analytics\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Saffron"
+    ]
+  },
+  {
+    "id": "case-143",
+    "split": "holdout",
+    "question": "What did you do at Maple Analytics?",
+    "intent": "internship",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Rhea\nEDUCATION: Linguistics",
+      "projects": "PROJECT: Saffron\nTools: Python, Docker\nResult: 16 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Maple Analytics\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Maple Analytics\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Maple Analytics"
+    ]
+  },
+  {
+    "id": "case-144",
+    "split": "holdout",
+    "question": "How did you use SQL at Maple Analytics?",
+    "intent": "internship",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Rhea\nEDUCATION: Linguistics",
+      "projects": "PROJECT: Saffron\nTools: Python, Docker\nResult: 16 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Maple Analytics\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Maple Analytics\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Maple Analytics"
+    ]
+  },
+  {
+    "id": "case-145",
+    "split": "holdout",
+    "question": "Tell me about your education",
+    "intent": "profile",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Rhea\nEDUCATION: Linguistics",
+      "projects": "PROJECT: Saffron\nTools: Python, Docker\nResult: 16 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Maple Analytics\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Maple Analytics\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "candidate"
+    ]
+  },
+  {
+    "id": "case-146",
+    "split": "holdout",
+    "question": "Introduce yourself",
+    "intent": "introduction",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Rhea\nEDUCATION: Linguistics",
+      "projects": "PROJECT: Saffron\nTools: Python, Docker\nResult: 16 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Maple Analytics\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Maple Analytics\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "candidate"
+    ]
+  },
+  {
+    "id": "case-147",
+    "split": "holdout",
+    "question": "Why this role?",
+    "intent": "role",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Rhea\nEDUCATION: Linguistics",
+      "projects": "PROJECT: Saffron\nTools: Python, Docker\nResult: 16 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Maple Analytics\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Maple Analytics\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-148",
+    "split": "holdout",
+    "question": "Why this company?",
+    "intent": "company",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Rhea\nEDUCATION: Linguistics",
+      "projects": "PROJECT: Saffron\nTools: Python, Docker\nResult: 16 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Maple Analytics\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Maple Analytics\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-149",
+    "split": "holdout",
+    "question": "How did you implement it?",
+    "intent": "followup",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Rhea\nEDUCATION: Linguistics",
+      "projects": "PROJECT: Saffron\nTools: Python, Docker\nResult: 16 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Maple Analytics\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Maple Analytics\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Saffron project",
+        "category": "project",
+        "active_entity": "Saffron",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": [
+      "Saffron"
+    ]
+  },
+  {
+    "id": "case-150",
+    "split": "holdout",
+    "question": "What is virtual memory?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {
+      "profile": "NAME: Rhea\nEDUCATION: Linguistics",
+      "projects": "PROJECT: Saffron\nTools: Python, Docker\nResult: 16 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Maple Analytics\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Maple Analytics\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Saffron project",
+        "category": "project",
+        "active_entity": "Saffron",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": []
+  },
+  {
+    "id": "case-151",
+    "split": "holdout",
+    "question": "Please open that folder",
+    "intent": "demonstration",
+    "route": "action",
+    "context": {
+      "profile": "NAME: Rhea\nEDUCATION: Linguistics",
+      "projects": "PROJECT: Saffron\nTools: Python, Docker\nResult: 16 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Maple Analytics\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Maple Analytics\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Saffron project",
+        "category": "project",
+        "active_entity": "Saffron",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": []
+  },
+  {
+    "id": "case-152",
+    "split": "holdout",
+    "question": "What about that earlier decision?",
+    "intent": "followup",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Rhea\nEDUCATION: Linguistics",
+      "projects": "PROJECT: Saffron\nTools: Python, Docker\nResult: 16 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Maple Analytics\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Maple Analytics\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Saffron project",
+        "category": "project",
+        "active_entity": "Saffron",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": [
+      "Saffron"
+    ]
+  },
+  {
+    "id": "case-153",
+    "split": "holdout",
+    "question": "Tell me about your Nimbus project",
+    "intent": "project",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Zoya\nEDUCATION: Biology",
+      "projects": "PROJECT: Nimbus\nTools: Python, Docker\nResult: 17 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Aspen Robotics\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Aspen Robotics\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Nimbus"
+    ]
+  },
+  {
+    "id": "case-154",
+    "split": "holdout",
+    "question": "How did you use Docker in Nimbus?",
+    "intent": "project",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Zoya\nEDUCATION: Biology",
+      "projects": "PROJECT: Nimbus\nTools: Python, Docker\nResult: 17 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Aspen Robotics\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Aspen Robotics\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Nimbus"
+    ]
+  },
+  {
+    "id": "case-155",
+    "split": "holdout",
+    "question": "What did you do at Aspen Robotics?",
+    "intent": "internship",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Zoya\nEDUCATION: Biology",
+      "projects": "PROJECT: Nimbus\nTools: Python, Docker\nResult: 17 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Aspen Robotics\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Aspen Robotics\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Aspen Robotics"
+    ]
+  },
+  {
+    "id": "case-156",
+    "split": "holdout",
+    "question": "How did you use SQL at Aspen Robotics?",
+    "intent": "internship",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Zoya\nEDUCATION: Biology",
+      "projects": "PROJECT: Nimbus\nTools: Python, Docker\nResult: 17 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Aspen Robotics\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Aspen Robotics\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Aspen Robotics"
+    ]
+  },
+  {
+    "id": "case-157",
+    "split": "holdout",
+    "question": "Tell me about your education",
+    "intent": "profile",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Zoya\nEDUCATION: Biology",
+      "projects": "PROJECT: Nimbus\nTools: Python, Docker\nResult: 17 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Aspen Robotics\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Aspen Robotics\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "candidate"
+    ]
+  },
+  {
+    "id": "case-158",
+    "split": "holdout",
+    "question": "Introduce yourself",
+    "intent": "introduction",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Zoya\nEDUCATION: Biology",
+      "projects": "PROJECT: Nimbus\nTools: Python, Docker\nResult: 17 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Aspen Robotics\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Aspen Robotics\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "candidate"
+    ]
+  },
+  {
+    "id": "case-159",
+    "split": "holdout",
+    "question": "Why this role?",
+    "intent": "role",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Zoya\nEDUCATION: Biology",
+      "projects": "PROJECT: Nimbus\nTools: Python, Docker\nResult: 17 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Aspen Robotics\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Aspen Robotics\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-160",
+    "split": "holdout",
+    "question": "Why this company?",
+    "intent": "company",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Zoya\nEDUCATION: Biology",
+      "projects": "PROJECT: Nimbus\nTools: Python, Docker\nResult: 17 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Aspen Robotics\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Aspen Robotics\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-161",
+    "split": "holdout",
+    "question": "How did you implement it?",
+    "intent": "followup",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Zoya\nEDUCATION: Biology",
+      "projects": "PROJECT: Nimbus\nTools: Python, Docker\nResult: 17 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Aspen Robotics\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Aspen Robotics\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Nimbus project",
+        "category": "project",
+        "active_entity": "Nimbus",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": [
+      "Nimbus"
+    ]
+  },
+  {
+    "id": "case-162",
+    "split": "holdout",
+    "question": "What is virtual memory?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {
+      "profile": "NAME: Zoya\nEDUCATION: Biology",
+      "projects": "PROJECT: Nimbus\nTools: Python, Docker\nResult: 17 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Aspen Robotics\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Aspen Robotics\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Nimbus project",
+        "category": "project",
+        "active_entity": "Nimbus",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": []
+  },
+  {
+    "id": "case-163",
+    "split": "holdout",
+    "question": "Please open that folder",
+    "intent": "demonstration",
+    "route": "action",
+    "context": {
+      "profile": "NAME: Zoya\nEDUCATION: Biology",
+      "projects": "PROJECT: Nimbus\nTools: Python, Docker\nResult: 17 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Aspen Robotics\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Aspen Robotics\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Nimbus project",
+        "category": "project",
+        "active_entity": "Nimbus",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": []
+  },
+  {
+    "id": "case-164",
+    "split": "holdout",
+    "question": "What about that earlier decision?",
+    "intent": "followup",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Zoya\nEDUCATION: Biology",
+      "projects": "PROJECT: Nimbus\nTools: Python, Docker\nResult: 17 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Aspen Robotics\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Aspen Robotics\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Nimbus project",
+        "category": "project",
+        "active_entity": "Nimbus",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": [
+      "Nimbus"
+    ]
+  },
+  {
+    "id": "case-165",
+    "split": "holdout",
+    "question": "Tell me about your Cobalt project",
+    "intent": "project",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Finn\nEDUCATION: Statistics",
+      "projects": "PROJECT: Cobalt\nTools: Python, Docker\nResult: 18 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Larch Software\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Larch Software\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Cobalt"
+    ]
+  },
+  {
+    "id": "case-166",
+    "split": "holdout",
+    "question": "How did you use Docker in Cobalt?",
+    "intent": "project",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Finn\nEDUCATION: Statistics",
+      "projects": "PROJECT: Cobalt\nTools: Python, Docker\nResult: 18 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Larch Software\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Larch Software\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Cobalt"
+    ]
+  },
+  {
+    "id": "case-167",
+    "split": "holdout",
+    "question": "What did you do at Larch Software?",
+    "intent": "internship",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Finn\nEDUCATION: Statistics",
+      "projects": "PROJECT: Cobalt\nTools: Python, Docker\nResult: 18 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Larch Software\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Larch Software\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Larch Software"
+    ]
+  },
+  {
+    "id": "case-168",
+    "split": "holdout",
+    "question": "How did you use SQL at Larch Software?",
+    "intent": "internship",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Finn\nEDUCATION: Statistics",
+      "projects": "PROJECT: Cobalt\nTools: Python, Docker\nResult: 18 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Larch Software\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Larch Software\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "Larch Software"
+    ]
+  },
+  {
+    "id": "case-169",
+    "split": "holdout",
+    "question": "Tell me about your education",
+    "intent": "profile",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Finn\nEDUCATION: Statistics",
+      "projects": "PROJECT: Cobalt\nTools: Python, Docker\nResult: 18 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Larch Software\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Larch Software\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "candidate"
+    ]
+  },
+  {
+    "id": "case-170",
+    "split": "holdout",
+    "question": "Introduce yourself",
+    "intent": "introduction",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Finn\nEDUCATION: Statistics",
+      "projects": "PROJECT: Cobalt\nTools: Python, Docker\nResult: 18 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Larch Software\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Larch Software\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": [
+      "candidate"
+    ]
+  },
+  {
+    "id": "case-171",
+    "split": "holdout",
+    "question": "Why this role?",
+    "intent": "role",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Finn\nEDUCATION: Statistics",
+      "projects": "PROJECT: Cobalt\nTools: Python, Docker\nResult: 18 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Larch Software\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Larch Software\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-172",
+    "split": "holdout",
+    "question": "Why this company?",
+    "intent": "company",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Finn\nEDUCATION: Statistics",
+      "projects": "PROJECT: Cobalt\nTools: Python, Docker\nResult: 18 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Larch Software\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Larch Software\nDomain: Sensors"
+    },
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-173",
+    "split": "holdout",
+    "question": "How did you implement it?",
+    "intent": "followup",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Finn\nEDUCATION: Statistics",
+      "projects": "PROJECT: Cobalt\nTools: Python, Docker\nResult: 18 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Larch Software\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Larch Software\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Cobalt project",
+        "category": "project",
+        "active_entity": "Cobalt",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": [
+      "Cobalt"
+    ]
+  },
+  {
+    "id": "case-174",
+    "split": "holdout",
+    "question": "What is virtual memory?",
+    "intent": "technical",
+    "route": "technical",
+    "context": {
+      "profile": "NAME: Finn\nEDUCATION: Statistics",
+      "projects": "PROJECT: Cobalt\nTools: Python, Docker\nResult: 18 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Larch Software\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Larch Software\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Cobalt project",
+        "category": "project",
+        "active_entity": "Cobalt",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": []
+  },
+  {
+    "id": "case-175",
+    "split": "holdout",
+    "question": "Please open that folder",
+    "intent": "demonstration",
+    "route": "action",
+    "context": {
+      "profile": "NAME: Finn\nEDUCATION: Statistics",
+      "projects": "PROJECT: Cobalt\nTools: Python, Docker\nResult: 18 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Larch Software\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Larch Software\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Cobalt project",
+        "category": "project",
+        "active_entity": "Cobalt",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": []
+  },
+  {
+    "id": "case-176",
+    "split": "holdout",
+    "question": "What about that earlier decision?",
+    "intent": "followup",
+    "route": "personal",
+    "context": {
+      "profile": "NAME: Finn\nEDUCATION: Statistics",
+      "projects": "PROJECT: Cobalt\nTools: Python, Docker\nResult: 18 synthetic defects detected\n\nPROJECT: Rival\nTools: Python, Docker\nResult: 99 defects detected",
+      "internships": "EMPLOYER: Larch Software\nTools: SQL, Docker\nWork: Built test environments\n\nEMPLOYER: Other Firm\nTools: SQL, Docker\nWork: Production deployment",
+      "job": "ROLE: Quality Engineer\nRequirements: Test design",
+      "company": "COMPANY: Larch Software\nDomain: Sensors"
+    },
+    "history": [
+      {
+        "question": "Tell me about your Cobalt project",
+        "category": "project",
+        "active_entity": "Cobalt",
+        "answer": "I built a test tool."
+      }
+    ],
+    "entities": [
+      "Cobalt"
+    ]
+  },
+  {
+    "id": "case-177",
+    "split": "development",
+    "question": "Can you hear me?",
+    "intent": "communication_check",
+    "route": "preserve",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-178",
+    "split": "holdout",
+    "question": "Are you ready?",
+    "intent": "communication_check",
+    "route": "preserve",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-179",
+    "split": "development",
+    "question": "Okay, great.",
+    "intent": "acknowledgement",
+    "route": "ignore",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-180",
+    "split": "development",
+    "question": "Thanks",
+    "intent": "acknowledgement",
+    "route": "ignore",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-181",
+    "split": "holdout",
+    "question": "Tell me about",
+    "intent": "incomplete",
+    "route": "wait",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-182",
+    "split": "development",
+    "question": "Explain the difference between",
+    "intent": "incomplete",
+    "route": "wait",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-183",
+    "split": "development",
+    "question": "The window is open.",
+    "intent": "unrelated",
+    "route": "ignore",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-184",
+    "split": "holdout",
+    "question": "Some random words",
+    "intent": "uncertain",
+    "route": "hold",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-185",
+    "split": "development",
+    "question": "Why?",
+    "intent": "uncertain",
+    "route": "hold",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-186",
+    "split": "development",
+    "question": "Show your screen",
+    "intent": "demonstration",
+    "route": "action",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-187",
+    "split": "holdout",
+    "question": "Write code to reverse a linked list",
+    "intent": "coding",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  },
+  {
+    "id": "case-188",
+    "split": "development",
+    "question": "Design a scalable messaging system",
+    "intent": "system_design",
+    "route": "technical",
+    "context": {},
+    "history": [],
+    "entities": []
+  }
+]

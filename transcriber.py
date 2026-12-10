@@ -14,6 +14,7 @@ class LocalTranscriber:
     ):
         self.model_name = model_name
         self.language = language
+        self.vocabulary = ''
 
         self.model = WhisperModel(
             model_name,
@@ -46,6 +47,7 @@ class LocalTranscriber:
             condition_on_previous_text=False,
             word_timestamps=False,
             without_timestamps=True,
+            hotwords=self.vocabulary or None,
         )
 
         text = " ".join(

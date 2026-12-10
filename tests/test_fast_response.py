@@ -57,15 +57,12 @@ class FastIntroTests(unittest.TestCase):
                 msgs, cat = build_messages(CTX, phrase)
                 self.assertEqual(cat, "introduction")
                 self.assertTrue(msgs)
-                self.assertIsNotNone(prepared_introduction(phrase, CTX))
+                self.assertIsNone(prepared_introduction(phrase, CTX))
 
-    def test_intro_uses_verified_student_facts(self):
-        result = prepared_introduction("Hi, give me a brief intro", CTX)
-        self.assertIn("Anuj Kukreti", result)
-        self.assertIn("Computer Science and Design", result)
-        self.assertIn("2027", result)
-        self.assertIn("AI evaluation", result)
-        self.assertNotIn("recent graduate", result)
+    def test_intro_uses_verified_facts_in_prompt(self):
+        messages, _ = build_messages({'profile': 'NAME: Fictional Person\nEDUCATION: Physics'}, 'Tell me about yourself')
+        self.assertIn('Fictional Person', messages[-1]['content'])
+        self.assertIsNone(prepared_introduction('Tell me about yourself', CTX))
 
     def test_missing_facts_disables_fast_path(self):
         self.assertIsNone(prepared_introduction("Tell me about yourself", {}))

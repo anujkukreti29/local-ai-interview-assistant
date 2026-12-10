@@ -8,6 +8,15 @@ from question_processing import looks_incomplete
 
 
 class CompletionTests(unittest.TestCase):
+    def test_benchmark_theory_and_personal_grounding(self):
+        from prompting import build_messages
+        context = {'internships': 'INTERNSHIP: Example firm. Reviewed verifier design.'}
+        messages, category = build_messages(context, 'What is an environment failure versus an agent failure?')
+        self.assertEqual(category, 'technical')
+        self.assertNotIn('Example firm', messages[-1]['content'])
+        messages, _ = build_messages(context, 'Tell me about your verifier work')
+        self.assertIn('Example firm', messages[-1]['content'])
+
     def test_speech_intents(self):
         from question_processing import speech_intent
         groups = {
@@ -44,7 +53,7 @@ class CompletionTests(unittest.TestCase):
         messages, category = build_messages({'profile': 'EDUCATION: Example College, graduating in 2027'},
                                             'Which college are you studying in?')
         self.assertEqual(category, 'profile')
-        self.assertIn('2027', messages[0]['content'])
+        self.assertIn('2027', messages[-1]['content'])
 
     def test_project_stack_choice_retains_project_context(self):
         from prompting import build_messages
@@ -53,7 +62,7 @@ class CompletionTests(unittest.TestCase):
         messages, category = build_messages({'projects': 'PROJECT: Alpha\nTech: Python'},
                                             'Why did you choose that stack?', history)
         self.assertEqual(category,'project')
-        self.assertIn('Tech: Python',messages[0]['content'])
+        self.assertIn('Tech: Python',messages[-1]['content'])
 
     def test_subjectless_questions_stay_incomplete_despite_punctuation(self):
         for text in ('What is?', 'Tell me about?', 'Can you explain the difference between?',

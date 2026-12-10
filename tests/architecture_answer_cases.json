@@ -1,0 +1,87 @@
+[
+  {
+    "domain": "python",
+    "question": "How does a Python generator retain state between yields?",
+    "criteria": "Suspends an iterator frame, preserving local state and instruction position; resumes on next/send; memory avoids eager materialization."
+  },
+  {
+    "domain": "cpp",
+    "question": "Compare C++ references and pointers, including lifetime safety.",
+    "criteria": "References bind aliases, pointers can be null/reassigned, both can dangle, neither extends arbitrary object lifetime."
+  },
+  {
+    "domain": "oop",
+    "question": "Explain runtime polymorphism and one tradeoff.",
+    "criteria": "Dynamic dispatch through a common interface; flexibility versus dispatch/indirection and design complexity."
+  },
+  {
+    "domain": "dsa",
+    "question": "Give an algorithm for cycle detection in a singly linked list and its complexity.",
+    "criteria": "Floyd slow/fast pointers, collision means cycle, O(n) time O(1) extra space."
+  },
+  {
+    "domain": "sql",
+    "question": "Does READ COMMITTED permit dirty reads? Explain a remaining anomaly.",
+    "criteria": "No dirty reads; nonrepeatable reads or phantoms possible depending DB implementation; qualify implementation."
+  },
+  {
+    "domain": "os",
+    "question": "What causes a page fault and does every page fault read from disk?",
+    "criteria": "Missing/protected page mapping traps; demand-zero/copy-on-write can resolve without disk."
+  },
+  {
+    "domain": "networks",
+    "question": "Compare TCP flow control and congestion control.",
+    "criteria": "Receiver window protects receiving capacity; congestion window protects network; effective flight limited by both."
+  },
+  {
+    "domain": "testing",
+    "question": "How can tests pass while a program remains incorrect?",
+    "criteria": "Tests sample behaviors; missing cases or incorrect oracle; independent tests and properties improve confidence, no proof by passing alone."
+  },
+  {
+    "domain": "debugging",
+    "question": "How would you investigate an intermittent deadlock?",
+    "criteria": "Collect stacks/locks and reproduce; identify cyclic waits; lock ordering/timeouts; distinguish deadlock from slow operations."
+  },
+  {
+    "domain": "docker",
+    "question": "Do containers alone make an experiment deterministic?",
+    "criteria": "No; control versions/digests/input/seeds/external services and hardware/concurrency; repeated runs."
+  },
+  {
+    "domain": "linux",
+    "question": "Explain Unix directory read, write and execute permissions.",
+    "criteria": "Read lists names; execute searches/traverses; write changes entries generally with execute; file access depends on file permission."
+  },
+  {
+    "domain": "apis",
+    "question": "How does an idempotency key prevent duplicate payment processing?",
+    "criteria": "Server stores key with request identity/result atomically; retries return same result; concurrency/payload mismatch/expiry handled."
+  },
+  {
+    "domain": "ml",
+    "question": "How would you detect data leakage in a predictive model?",
+    "criteria": "Split before transforms; fit preprocess on training; identify future/target-derived features and duplicates; temporal/group splits."
+  },
+  {
+    "domain": "evaluation",
+    "question": "How would you evaluate an AI answer beyond fluency?",
+    "criteria": "Independent factual evidence, task rubric, heldout diverse cases and calibrated human review; uncertainty."
+  },
+  {
+    "domain": "benchmark",
+    "question": "How would you design a benchmark resistant to shortcuts?",
+    "criteria": "Independent oracle, protected labels, adversarial known-bad controls, heldout tests, leakage checks; cannot guarantee all shortcuts removed."
+  },
+  {
+    "domain": "agents",
+    "question": "How should an agent handle a tool timeout when an action might already have completed?",
+    "criteria": "Inspect state/idempotency before retrying; unknown outcome; avoid blindly repeating non-idempotent action."
+  },
+  {
+    "domain": "design",
+    "question": "Design a reliable notification service with retries.",
+    "criteria": "Durable queue, acknowledgements, bounded backoff and dead letters, idempotent handling, at-least-once duplicates; observability."
+  }
+]

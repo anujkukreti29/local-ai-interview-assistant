@@ -29,6 +29,8 @@ class OverlayWindow(QWidget):
         super().__init__()
         self.emit = emit
         self.settings = preferences({})
+        self.pass_through = False
+        self.pass_toolbar = None
         self.text = ''
         self.initialized = False
         self.visible_requested = False
@@ -37,7 +39,7 @@ class OverlayWindow(QWidget):
         self._pending_paint = None
         self._privacy_scheduled = False
         self._local_preferences_pending = None
-        self._status_text = 'Ready'
+        self._status_text = 'Getting ready'
         self._was_frozen = False
         self._hover_hint = ''
         self._feedback = ''
@@ -77,6 +79,9 @@ class OverlayWindow(QWidget):
         self.settings_button.setCheckable(True)
         self.settings_button.clicked.connect(self.open_settings)
         header.addWidget(self.settings_button)
+        self.mode_button = QPushButton('Pass-through')
+        self.mode_button.clicked.connect(lambda: self.set_pass_through(True))
+        header.addWidget(self.mode_button)
         minimize = QPushButton('\u2212')
         minimize.setAccessibleName('Minimize overlay')
         minimize.clicked.connect(self.minimize_overlay)
@@ -277,11 +282,13 @@ class OverlayWindow(QWidget):
     def request_hide(self):
         self.save_geometry()
         self.hide()
+        self.sync_pass_toolbar()
         self.emit({'hide': True})
 
     def minimize_overlay(self):
         self.save_geometry()
         self.showMinimized()
+        self.sync_pass_toolbar()
         self.emit({'minimized': True})
 
     def request_close(self):
@@ -291,6 +298,65 @@ class OverlayWindow(QWidget):
     def closeEvent(self, event):
         event.ignore()
         self.request_close()
+
+    def set_pass_through(self, enabled):
+        if enabled == self.pass_through:
+            return
+        if enabled:
+            self.close_settings()
+            self.change_setting('always_on_top', True)
+            if self.pass_toolbar is None:
+                self.pass_toolbar = QWidget(self, Qt.WindowType.Tool |
+                    Qt.WindowType.FramelessWindowHint | Qt.WindowType.WindowStaysOnTopHint |
+                    Qt.WindowType.WindowDoesNotAcceptFocus)
+                self.pass_toolbar.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
+                self.pass_toolbar.setStyleSheet('background: #202b3d; color: white;')
+                row = QHBoxLayout(self.pass_toolbar)
+                row.addWidget(QLabel('Pass-through'))
+                for label, callback in (
+                    ('Interactive', lambda: self.set_pass_through(False)),
+                    ('Settings', self.pass_settings),
+                    ('Freeze / resume', lambda: self.emit({'freeze': not self.freeze.isChecked()})),
+                    ('Minimize', self.minimize_overlay),
+                ):
+                    button = QPushButton(label)
+                    button.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+                    button.clicked.connect(callback)
+                    row.addWidget(button)
+        minimized = self.isMinimized()
+        self.pass_through = enabled
+        self.setWindowFlag(Qt.WindowType.WindowTransparentForInput, enabled)
+        self.setWindowFlag(Qt.WindowType.WindowDoesNotAcceptFocus, enabled)
+        self.mode_button.setText('Pass-through on' if enabled else 'Pass-through')
+        if self.visible_requested:
+            self.showMinimized() if minimized else self.show()
+        self.sync_pass_toolbar()
+        self.apply_privacy()
+
+    def pass_settings(self):
+        self.set_pass_through(False)
+        self.open_settings()
+
+    def sync_pass_toolbar(self):
+        if self.pass_toolbar is None:
+            return
+        visible = self.pass_through and self.isVisible() and not self.isMinimized()
+        if visible:
+            self.pass_toolbar.adjustSize()
+            area = self.screen().availableGeometry()
+            x = max(area.left(), min(self.x(), area.right() - self.pass_toolbar.width() + 1))
+            y = max(area.top(), min(self.y(), area.bottom() - self.pass_toolbar.height() + 1))
+            self.pass_toolbar.move(x, y)
+            handle = int(self.pass_toolbar.winId())
+            if getattr(self, '_private_toolbar_handle', None) != handle:
+                ok, message = set_capture_privacy(handle, True)
+                if ok:
+                    self._private_toolbar_handle = handle
+                else:
+                    self.emit({'error': message})
+            self.pass_toolbar.show()
+        else:
+            self.pass_toolbar.hide()
 
     def apply_privacy(self):
         self._privacy_scheduled = False
@@ -308,6 +374,8 @@ class OverlayWindow(QWidget):
     def apply_settings(self, values):
         old = self.settings
         self.settings = preferences(values)
+        if self.pass_through:
+            self.settings.update(always_on_top=True)
         changed_top = old['always_on_top'] != self.settings['always_on_top']
         if changed_top:
             minimized = self.isMinimized()
@@ -360,6 +428,10 @@ class OverlayWindow(QWidget):
             self.schedule_privacy()
         elif not self.visible_requested:
             self.hide()
+        if state.get('interactive_serial', 0) != getattr(self, '_interactive_serial', 0):
+            self.set_pass_through(False)
+        self._interactive_serial = state.get('interactive_serial', 0)
+        self.sync_pass_toolbar()
         self.freeze.setChecked(state['frozen'])
         self.freeze.setText('Unfreeze' if state['frozen'] else 'Freeze')
         held = state.get('held_count', 0)
@@ -438,7 +510,7 @@ class OverlayWindow(QWidget):
                 k, value / 100 if k == 'opacity' else value))
             form.addRow(label, control)
             self.setting_controls[key] = control
-        for label, key in (('Always on top', 'always_on_top'), ('Capture privacy', 'capture_privacy'),
+        for label, key in (('Open overlay at startup', 'auto_start'), ('Always on top', 'always_on_top'),
                            ('Show question', 'show_question'), ('Compact mode', 'compact_mode')):
             control = QCheckBox(label)
             control.toggled.connect(lambda value, k=key: self.change_setting(k, value))

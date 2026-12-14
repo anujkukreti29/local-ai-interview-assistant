@@ -60,18 +60,20 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(result['conflict_variants_shown'],1)
         self.assertIn('confirm any differences',answer)
 
-    def test_no_unvalidated_tokens_escape(self):
+    def test_personal_response_streams_sentences_before_completion(self):
         client = Mock(max_tokens=260)
-        def stream(messages, callback, **kwargs):
-            callback('I invented an achievement')
-            return '{"fact_ids":["F1"],"missing":false}', {'first_token_seconds':.01}
-        client.chat_stream.side_effect = stream
         visible=[];diag={}
+        def stream(messages, callback, **kwargs):
+            callback('I built a Kotlin parser. ')
+            self.assertEqual(visible, ['I built a Kotlin parser.'])
+            callback('It parses text.')
+            return 'I built a Kotlin parser. It parses text.', {'first_token_seconds':.01}
+        client.chat_stream.side_effect = stream
         answer, metrics=generate(client,self.messages,visible.append,diagnostics=diag)
-        self.assertEqual(visible,[answer])
-        self.assertNotIn('invented',answer)
-        self.assertTrue(diag['selection_valid'])
-        self.assertEqual(metrics['selection_first_token_seconds'],.01)
+        self.assertEqual(''.join(visible),answer)
+        self.assertEqual(len(visible),2)
+        self.assertEqual(diag['validation_mode'], 'sentence_review')
+        self.assertEqual(metrics['model_first_token_seconds'],.01)
 
     def test_cancellation_during_selection_emits_nothing(self):
         client=Mock(max_tokens=260);cancelled=[False]
@@ -84,14 +86,14 @@ class EvidenceTests(unittest.TestCase):
 
     def test_unknown_employer_does_not_borrow_facts(self):
         messages,_=build_messages(self.context,'What did you build at Unlisted Company?')
-        client=Mock();visible=[]
+        client=Mock();client.chat_stream.return_value=("I'd need to confirm that.",{});visible=[]
         answer,_=generate(client,messages,visible.append)
-        client.chat_stream.assert_not_called()
+        self.assertEqual(json.loads(messages[-1]['content'])['candidate_facts'], [])
         self.assertNotIn('Go test harness',answer)
 
     def test_named_project_without_personal_pronoun_is_still_grounded(self):
         messages,_=build_messages(self.context,'What revenue did New Comet generate?')
-        self.assertEqual(json.loads(messages[-1]['content'])['grounding_mode'],'fact_selection')
+        self.assertEqual(json.loads(messages[-1]['content'])['grounding_mode'],'grounded_response')
 
     def test_other_projects_technology_is_not_confirmed(self):
         self.evidence['current_question']='Did your New Comet project use Ruby?'

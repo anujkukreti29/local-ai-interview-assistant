@@ -15,6 +15,7 @@ class LocalTranscriber:
         self.model_name = model_name
         self.language = language
         self.vocabulary = ''
+        self.last_confidence = {}
 
         self.model = WhisperModel(
             model_name,
@@ -50,10 +51,11 @@ class LocalTranscriber:
             hotwords=self.vocabulary or None,
         )
 
-        text = " ".join(
-            segment.text.strip()
-            for segment in segments
-            if segment.text.strip()
-        )
+        segments = list(segments)
+        self.last_confidence = {
+            'mean_log_probability': sum(s.avg_logprob for s in segments) / len(segments) if segments else None,
+            'max_no_speech_probability': max((s.no_speech_prob for s in segments), default=None),
+        }
+        text = " ".join(s.text.strip() for s in segments if s.text.strip())
 
         return " ".join(text.split()).strip()

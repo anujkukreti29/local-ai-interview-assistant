@@ -138,7 +138,7 @@ class OverlayWindow(QWidget):
         self.freeze.setCheckable(True)
         self.freeze.clicked.connect(lambda checked: self.emit({'freeze': checked}))
         controls.addWidget(self.freeze)
-        self.next_held = QPushButton('Next (0)')
+        self.next_held = QPushButton('Held (0)')
         self.next_held.clicked.connect(lambda: self.emit({'next_held': True}))
         controls.addWidget(self.next_held)
         self.dismiss_held = QPushButton('Dismiss')
@@ -157,6 +157,18 @@ class OverlayWindow(QWidget):
         self.font_up.clicked.connect(lambda: self.change_font(1))
         controls.addWidget(self.font_down)
         controls.addWidget(self.font_up)
+        nav = QHBoxLayout()
+        self.nav_buttons = {}
+        for direction in ('previous', 'next', 'current'):
+            button = QPushButton(direction.title())
+            button.clicked.connect(lambda checked=False, d=direction: self.emit({'navigate': d}))
+            nav.addWidget(button)
+            self.nav_buttons[direction] = button
+        self.nav_position = QLabel('0/0')
+        nav.addWidget(self.nav_position)
+        layout.addLayout(nav)
+        self.display_entry_id = None
+        self.entry_scroll = {}
         layout.addWidget(self.controls)
         footer = QHBoxLayout()
         self.status = QLabel('Ready')
@@ -434,8 +446,12 @@ class OverlayWindow(QWidget):
         self.sync_pass_toolbar()
         self.freeze.setChecked(state['frozen'])
         self.freeze.setText('Unfreeze' if state['frozen'] else 'Freeze')
+        navigation = state.get('navigation', {})
+        self.nav_position.setText(navigation.get('label', '0/0'))
+        for direction in ('previous', 'next'):
+            self.nav_buttons[direction].setEnabled(bool(navigation.get(direction)) and not state.get('frozen'))
         held = state.get('held_count', 0)
-        self.next_held.setText(f'Next ({held})')
+        self.next_held.setText(f'Held ({held})')
         self.next_held.setEnabled(held > 0)
         self.dismiss_held.setVisible(held > 0)
         question = state.get('question', '')
@@ -444,11 +460,14 @@ class OverlayWindow(QWidget):
             self.question_text = question
         self.question_toggle.setText('QUESTION  \u2212' + ('  Listening\u2026' if state.get('question_partial') else ''))
         text = state['answer']
-        if text != self.text:
+        if text != self.text or state.get('display_entry_id') != self.display_entry_id:
             bar = self.answer.verticalScrollBar()
             at_end = bar.value() >= bar.maximum() - 4
             position = bar.value()
-            extending = bool(self.text) and text.startswith(self.text)
+            self.entry_scroll[self.display_entry_id] = position
+            while len(self.entry_scroll) > 32:
+                self.entry_scroll.pop(next(iter(self.entry_scroll)))
+            extending = state.get('display_entry_id') == self.display_entry_id and bool(self.text) and text.startswith(self.text)
             if extending:
                 cursor = self.answer.textCursor()
                 cursor.movePosition(QTextCursor.MoveOperation.End)
@@ -456,7 +475,8 @@ class OverlayWindow(QWidget):
             else:
                 self.answer.setPlainText(text)
             self.text = text
-            bar.setValue((bar.maximum() if at_end and self.follow.isChecked() else position) if extending else 0)
+            self.display_entry_id = state.get('display_entry_id')
+            bar.setValue((bar.maximum() if at_end and self.follow.isChecked() else position) if extending else self.entry_scroll.get(self.display_entry_id, 0))
         self._status_text = state['status']
         if state['frozen'] and not self._was_frozen:
             self.show_feedback('Answer frozen')

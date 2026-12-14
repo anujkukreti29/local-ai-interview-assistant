@@ -51,9 +51,9 @@ Hover over a control for a short hint in the footer. With the overlay active, **
 
 The app discovers UTF-8 `.txt` and `.md` files recursively under `context/`. It rereads them before each model request and fingerprints their contents; edits, additions and deletions therefore apply to the next answer. Reload context also clears conversation references. Original files are never rewritten.
 
-Use explicit section headings such as `PROJECT: Name`, `EMPLOYER: Name`, `INTERNSHIP: Name` and `COMPANY: Name`, with blank lines between sections. Use labeled facts such as `Tools:`, `Result:` and `Dates:`. Profile and resume files share the candidate identity. Arbitrary prose is supported less reliably than labeled sections. Two genuinely different entities should have distinct names.
+Use explicit section headings such as `PROJECT: Name`, `EMPLOYER: Name`, `INTERNSHIP: Name` and `COMPANY: Name`, with blank lines between sections. Use labeled facts such as `Tools:`, `Result:` and `Dates:`. Profile and resume files share the candidate identity. Prose and bullets are retained as source sections; explicit headings make entity boundaries more reliable. Two genuinely different entities should have distinct names.
 
-Retrieval selects sections within an entity rather than entire files. Duplicate sections are detected, and different values for the same entity and labeled field are flagged as unresolved conflicts. Newer files do not automatically win. This is conservative field comparison, not full semantic contradiction detection. Each fact retains a source path and paragraph line. Large paragraphs split at sentence boundaries. A conservative UTF-8 byte budget reserves response space and removes whole facts; Practice review lists omitted sections. This may underuse the model context, and omitted facts are not evidence that something never happened.
+Retrieval selects sections within an entity rather than entire files. Duplicate sections are detected, and different values for the same entity and labeled field are flagged as unresolved conflicts. Newer files do not automatically win. This is conservative field comparison, not full semantic contradiction detection. Each fact retains a source path and paragraph line. Large paragraphs split at sentence boundaries. An approximate English token estimate reserves response space and removes whole sections; Practice review lists omissions. This is not an exact tokenizer bound, and omitted facts are not evidence that something never happened.
 
 Personal experience, theory and hypothetical questions take different routes. Demonstrations produce a practice action cue; nothing is executed. Acknowledgements preserve the answer. Incomplete questions wait and uncertain questions remain reviewable. Four recent turns stay in RAM with active entity, files, tools and task metadata. Explicit topic changes reset retrieved context. Reference resolution is heuristic: ambiguous multi-turn references can still fail.
 
@@ -61,9 +61,9 @@ The latest pending model request replaces older pending requests. One answer wor
 
 Open **Practice review** before reproducing a problem. It displays raw transcript, reconstructed question, routing reason/confidence, topic/reference, selected sources, conflicts, complete prompt, answer and timings. Confidence is a heuristic, not a calibrated probability. Warnings can detect some unsupported personal numbers, actions, result claims and assistant-role language; they do not prove factual correctness. Closing review clears it.
 
-Personal practice answers now use an evidence-selection step. The model returns only source fact IDs and a missing-detail flag; the application validates these before displaying exact, attributed excerpts from your notes. Invalid selections fail closed and missing details are stated explicitly. Unequal field descriptions are shown as source alternatives, without asserting they are contradictory or silently choosing one; oversized or unusable alternatives are withheld. No free-form personal model prose is streamed. This is deliberately more cautious and less conversational than a polished first-person answer. It prevents newly invented claims in this route, but cannot verify whether your source notes are true or whether routing and retrieval chose the right facts. Hypothetical and technical answers remain model-generated and require review.
+Personal practice answers use one grounded prose request. The application buffers personal text for cancellation and advisory review, and qualifies some unsupported categorical denials before display. These checks do not verify every claim: positive implementation details can still be invented. Unknown personal details should remain qualified, while supported portions and clearly hypothetical approaches remain useful. Technical answers use model knowledge and continue to stream.
 
-Practice review also records `grounding_mode`, `used_fact_ids`, `selection_valid`, `missing_detail`, and `technical_sources` when applicable. Personal first-token timing measures the first **validated visible answer**, not the hidden selection tokens. Technical answers continue to stream normally. A short selection uses at most 96 tokens and needs no second model call; missing evidence or conflicts need no model call.
+Practice review records `grounding_mode`, `validation_mode`, `qualified_denials`, claim warnings, and `technical_sources` when applicable. Personal first-response timing includes buffering; `model_first_token_seconds` records the earlier model token. There is no separate selection inference call. Unresolved references request clarification without inference. Legacy fact-ID renderer tests do not establish semantic validation of the current prose route.
 
 `technical_knowledge.json` contains a small set of original factual reference notes with source links, separate from personal context. The application retrieves up to two matching notes within a byte budget, fully offline. These cover common programming, database, OS, networking, tooling, ML, testing and design concepts; they are neither a comprehensive textbook nor an accuracy guarantee. Whole notes are dropped when the prompt budget is tight. Add reviewed factual notes with distinct topic terms and sources rather than prepared interview answers. See the latest `AUDIT_REPORT.md` for measured benefits and remaining errors.
 
@@ -131,6 +131,34 @@ The intelligence evaluation contains 48 fictional answer-quality cases: 24 devel
 .\.venv\Scripts\python.exe tests/intelligence_lab.py --split dev --output test-artifacts/intelligence-dev.jsonl
 ```
 
-Read the outputs against their rubrics; the runner deliberately does not assign keyword-based accuracy scores. `--baseline` requires the preserved local pre-change snapshots in `test-artifacts/intelligence/`. `--cold` unloads the selected model first. No evaluation command downloads models. The live harness accepts `--output` and a test-only `--mic-threshold`; the latter changes sensitivity only in that test process and never saves a preference. Run native window tests separately from a live application harness so their hit-target checks do not overlap other test overlays.
+Read the outputs against their rubrics; the runner deliberately does not assign keyword-based accuracy scores. `--baseline` requires the preserved local pre-change snapshots in `test-artifacts/intelligence/`. `--cold` unloads the selected model first. Ollama evaluators do not download answer models. Whisper initialization may fetch an uncached named model; both compared models were already cached for this audit. The live harness accepts `--output` and a test-only `--mic-threshold`; the latter changes sensitivity only in that test process and never saves a preference. Run native window tests separately from a live application harness so their hit-target checks do not overlap other test overlays.
 
 For Windows playback diagnostics, `tests/audio_endpoint_lab.py` only reads speaker volume/mute by default. Explicit `--speaker-volume 0.6 --mic-threshold 0.004` runs a microphone playback check with temporary audible output, then restores speaker settings. This is a calibrated test, not a recommendation to save those settings. The live harness checks the question that actually triggered the answer, separately from any later noise transcript. Muted speakers can allow digital loopback transcription while preventing acoustic speaker-to-microphone playback.
+
+
+### December 11 practical intelligence update
+
+Candidate context is loaded only from the absolute `context` directory beside `app.py`, including nested TXT/Markdown files, and refreshed by content hash. Personal answers now use one grounded prose request instead of a three-ID excerpt selector. Source references, conflicts, omissions, and advisory claim checks stay in Practice review. These checks are **not semantic verification**: the small local model can still invent plausible details. Check the latest `AUDIT_REPORT.md` before interpreting passing software tests as answer-quality validation.
+
+Context-derived name repair is conservative and restricted to explicit company/project name slots in spoken questions. Raw transcripts remain available in RAM in Practice review. Blanket Whisper hints remain off. Keep `base.en`, CPU/int8, the saved sensitivity, 500 ms capture buffer and 100 ms reads pending real human calibration; `small.en` improved one synthetic name but was slower and still missed employers.
+
+Opt-in evaluations (local Ollama; answers printed for review, only numeric metrics persisted):
+
+```powershell
+.\.venv\Scripts\python.exe tests/standard_lab.py --phase typed
+.\.venv\Scripts\python.exe tests/standard_lab.py --phase spoken --spoken
+.\.venv\Scripts\python.exe tests/standard_lab.py --phase technical --empty
+.\.venv\Scripts\python.exe tests/standard_audio_lab.py
+.\.venv\Scripts\python.exe tests/practical_generalization_lab.py
+```
+
+The spoken benchmark uses Windows synthetic speech and virtual capture replay, not a real speaker or human accent test. Run inference benchmarks sequentially; overlapping requests invalidate latency comparisons. Normal app operation does not save interview content.
+
+
+### Speech and display refinement
+
+Previous / Next / Current browse a bounded, RAM-only question-and-answer history. Browsing an older entry leaves that pair on screen while the newest request runs; Current displays its existing prefix and subsequent chunks. The position indicator reports newer entries. A new accepted question supersedes unfinished inference using the existing single worker and newest-pending queue. Superseded entries retain their partial text. Freeze remains a separate explicit hold control; Held advances a held question.
+
+Personal responses now deliver reviewed sentences during inference. Review checks unsupported denials, personal numbers and explicit employment claims about prospective companies; it does not establish general semantic correctness. Practice review retains raw and corrected spoken questions. Technical-term repair requires multiple relevant words from the offline reference vocabulary; typed questions bypass ASR correction. No model or capture settings were changed by this refinement.
+
+The full app evaluation can be run with `.\.venv\Scripts\python.exe tests/refinement_live_lab.py` and `--spoken`. It uses real Tk/Qt, local model workers and, in spoken mode, synthetic audio replay through capture segmentation and the app's transcription/finalization path. It is not a human accent test. Answers are printed for review; saved files contain metrics only. Run these separately from native unit tests and other inference benchmarks.

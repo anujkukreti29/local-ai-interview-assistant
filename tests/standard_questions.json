@@ -1,0 +1,17 @@
+[
+  "Could you briefly introduce yourself and walk me through your technical background and professional experience?",
+  "Why are you interested in the AI Trainer software engineering role at micro1, and how does your previous experience align with it?",
+  "Tell me about Mayabu. What problem were you trying to solve, and how did you design the application?",
+  "What was the main technical challenge in that project, and how did you approach it?",
+  "How would you improve its product matching accuracy when two retailers describe the same product differently?",
+  "Did you use PostgreSQL in that project? What can you tell me about its current database architecture?",
+  "Let's move on to Faultivra. What is it, how does it work, and what have you implemented so far?",
+  "How is that different from the benchmark tasks you worked on professionally?",
+  "What was your role at Caudal AI, and how was it different from your work at Ethara AI?",
+  "Suppose an AI agent passes every test but its implementation is fundamentally incorrect. How would you investigate and prevent this?",
+  "What is the difference between an oracle solution, an automated verifier and a reward function in an RL environment?",
+  "Can you explain Python generators, how the yield keyword works, and when you would use a generator instead of a list?",
+  "What is the difference between a Docker image and a container, and how would you make a Docker-based evaluation environment reproducible?",
+  "Can you explain dirty reads, non-repeatable reads and phantom reads, and how database isolation levels affect them?",
+  "Have you professionally used OpenFOAM or Gmsh? If not, how would you approach a software engineering task involving one of these tools?"
+]

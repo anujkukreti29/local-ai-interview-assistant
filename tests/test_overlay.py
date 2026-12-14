@@ -67,6 +67,47 @@ class AppIntegrationTests(unittest.TestCase):
     def drain(self):
         self.app._drain_events()
 
+    def test_history_navigation_does_not_block_or_redirect_generation(self):
+        app = self.app
+        def accept(q, text):
+            app._enqueue_question(q, confirmed=True)
+            request = app.requests.current
+            app.events.put(('answer_token', (request, text)))
+            self.drain()
+            return request
+        first = accept('What is a stack?', 'First answer')
+        second = accept('What is a queue?', 'Second prefix')
+        app.navigate_answer('previous')
+        self.assertEqual(app.answer.get('1.0','end-1c'), 'First answer')
+        third = accept('What is a heap?', 'Third prefix')
+        self.assertEqual(app.answer.get('1.0','end-1c'), 'First answer')
+        self.assertEqual(app.question.get('1.0','end-1c'), 'What is a stack?')
+        self.assertEqual(app.question_queue.qsize(), 1)
+        self.assertEqual(app.answer_history.state()['newer'], 2)
+        app.events.put(('answer_token', (second, ' stale')))
+        app.events.put(('answer_token', (third, ' tail')))
+        self.drain()
+        app.navigate_answer('next')
+        self.assertEqual(app.answer.get('1.0','end-1c'), 'Second prefix')
+        app.navigate_answer('current')
+        self.assertEqual(app.answer.get('1.0','end-1c'), 'Third prefix tail')
+        self.assertEqual(app.requests.current, third)
+        app.events.put(('answer_token', (third, ' live')))
+        self.drain()
+        self.assertEqual(app.answer.get('1.0','end-1c'), 'Third prefix tail live')
+        app.clear_all()
+        app.events.put(('answer_token', (third, ' stale')))
+        self.drain()
+        self.assertIsNone(app.answer_history.selected)
+        self.assertEqual(app.answer.get('1.0','end-1c'), '')
+
+    def test_accepted_project_state_exists_before_worker_starts(self):
+        app = self.app
+        app._enqueue_question('Tell me about Mayabu.', confirmed=True)
+        app._enqueue_question('What was the biggest challenge?', confirmed=True)
+        self.assertEqual(app.history[-1]['active_entity'], 'Mayabu')
+        self.assertEqual(app.history[-1]['category'], 'project')
+
     def test_acknowledgements_preserve_active_request(self):
         app = self.app
         request = app.requests.advance()
@@ -272,6 +313,23 @@ class QtTests(unittest.TestCase):
         self.window.hide()
         self.window.deleteLater()
         self.qt.processEvents()
+
+    def test_navigation_signals_and_scroll_restore(self):
+        w=self.window
+        self.state.update(display_entry_id=1,answer='line\n'*150,navigation=dict(label='1/2',previous=False,next=True))
+        w.update_state(self.state);self.qt.processEvents()
+        bar=w.answer.verticalScrollBar();bar.setValue(30)
+        w.nav_buttons['next'].click()
+        self.assertIn({'navigate':'next'},self.events)
+        self.state.update(display_entry_id=2,answer='another\n'*150)
+        w.update_state(self.state);self.qt.processEvents()
+        self.assertEqual(bar.value(),0)
+        self.state.update(display_entry_id=1,answer='line\n'*150)
+        w.update_state(self.state);self.qt.processEvents()
+        self.assertEqual(bar.value(),30)
+        self.state['answer']+='tail'
+        w.update_state(self.state);self.qt.processEvents()
+        self.assertEqual(bar.value(),30)
 
     def test_native_flags_transparency_geometry_and_stream(self):
         from PySide6.QtCore import Qt

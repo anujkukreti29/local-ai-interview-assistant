@@ -57,7 +57,7 @@
         "transactions"
       ],
       "source": "https://www.postgresql.org/docs/current/transaction-iso.html",
-      "text": "READ COMMITTED excludes dirty reads but permits nonrepeatable reads. PostgreSQL gives each statement a fresh snapshot. Its REPEATABLE READ uses a transaction snapshot, yet serialization anomalies remain possible. SERIALIZABLE excludes those anomalies but applications must retry serialization failures. Isolation details differ across database systems."
+      "text": "Dirty reads see uncommitted data; non-repeatable reads see a previously read row change after a commit; phantoms change the matching row set. SQL READ UNCOMMITTED permits all three; READ COMMITTED prevents dirty reads; REPEATABLE READ also prevents non-repeatable reads but may permit phantoms; SERIALIZABLE prevents all three AND serialization anomalies. A serialization FAILURE aborts an unsafe transaction; it is NOT a committed serialization anomaly. Retry the whole aborted transaction. PostgreSQL REPEATABLE READ prevents phantoms too, but can allow serialization anomalies. Database implementations differ."
     },
     {
       "id": "indexes",
@@ -102,7 +102,7 @@
         "image"
       ],
       "source": "https://docs.docker.com/build/building/best-practices/",
-      "text": "An image packages userspace, not a separate host kernel. Pinning base-image digests and dependencies reduces environment drift. Mutable tags, external services, clocks, random seeds and host differences can still affect results. Reproducibility also requires controlling inputs and external state; a container alone does not guarantee determinism."
+      "text": "An image is an immutable layered template of files and runtime metadata. A container is an instance with isolated processes and a writable layer; containers share the host kernel. Pin image digests and dependency versions; control inputs, seeds, clocks, external services, resource limits and platform differences. Fresh runs and recorded versions help reproducibility; containers alone do not guarantee determinism."
     },
     {
       "id": "git",
@@ -117,7 +117,7 @@
     {
       "id": "ml-leakage",
       "terms": [
-        "leakage",
+        "data leakage",
         "preprocessing",
         "train test",
         "training data",
@@ -175,6 +175,29 @@
       ],
       "source": "https://www.rfc-editor.org/rfc/rfc9111.html",
       "text": "Caching trades freshness for lower latency and load. Keys must include dimensions that affect the representation. Expiry, validation and invalidation are different policies. Concurrent writes and delayed invalidations can expose stale values. Define acceptable staleness and observe key/version/timing before attributing a failure to one cause."
+    },
+    {
+      "id": "evaluation",
+      "terms": [
+        "oracle",
+        "verifier",
+        "reward",
+        "reward hacking",
+        "passes every test"
+      ],
+      "source": "https://docs.harborframework.com/tasks/overview",
+      "text": "In software-agent benchmarks, an oracle solution is a known reference implementation showing the task is solvable, not an omniscient policy for every state. An independent verifier checks observable outcomes against the specification. A reward function maps outcomes or transitions to numeric feedback. Passing weak tests does not prove correctness. Check the specification, reference, verifier and agent trajectory; add held-out, adversarial, boundary and metamorphic cases. Protect tests from tampering and avoid rewarding superficial artifacts."
+    },
+    {
+      "id": "product-identity",
+      "terms": [
+        "product matching",
+        "matching accuracy",
+        "same product",
+        "retailers"
+      ],
+      "source": "Original engineering guidance",
+      "text": "Product identity is stricter than semantic similarity: similar descriptions may refer to incompatible models, capacities, sizes or pack counts. Normalize brand, model identifiers, units and variant attributes. Use trustworthy GTIN or manufacturer identifiers when present. Retrieve candidates broadly, then enforce identity constraints and score calibrated evidence. Evaluate precision and recall on labeled matches including hard negatives; abstain on ambiguous matches."
     }
   ]
 }

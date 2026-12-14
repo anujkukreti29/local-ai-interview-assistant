@@ -19,12 +19,13 @@ from prompting import build_messages, load_context, retrieval_anchor
 from interview_intelligence import understand, claim_warnings
 from answer_engine import generate
 from context_index import vocabulary
+from context_index import entity_matches
 from session_state import turn_state
 from question_processing import (
     clean_interviewer_text, is_meta_only, looks_incomplete,
     merge_segments, normalize_phrase, prepared_introduction, speech_intent,
 )
-from session_state import RequestEpoch, StageTimings
+from session_state import RequestEpoch, StageTimings, AnswerHistory
 from transcriber import LocalTranscriber
 from overlay_bridge import OverlayBridge, preferences
 
@@ -117,6 +118,8 @@ class InterviewAssistantApp(tk.Tk):
         self.answer_frozen = False
         self.deferred_questions = []
         self._answer_text = ''
+        self.answer_history = AnswerHistory()
+        self._entry_scroll = {}
         self._frozen_text = ''
         self._preferences_timer = None
         self.manual_question_epoch = 0
@@ -307,11 +310,43 @@ class InterviewAssistantApp(tk.Tk):
         self.deferred_button = ttk.Button(overlay_row, text='Next held question (0)',
                                           command=self.answer_next_held)
         self.deferred_button.pack(side='left', padx=6)
+        nav = ttk.Frame(self, padding=(10, 0, 10, 4))
+        nav.pack(fill='x')
+        self.nav_buttons = {}
+        for direction in ('previous', 'next', 'current'):
+            button = ttk.Button(nav, text=direction.title(), command=lambda d=direction: self.navigate_answer(d))
+            button.pack(side='left')
+            self.nav_buttons[direction] = button
+        self.nav_position = tk.StringVar(value='0/0')
+        ttk.Label(nav, textvariable=self.nav_position).pack(side='left', padx=8)
         self.overlay_status = tk.StringVar(value='Overlay optional')
         ttk.Label(self, textvariable=self.overlay_status, padding=(10, 0, 10, 5),
                   wraplength=740).pack(fill='x')
         ttk.Button(overlay_row, text='Practice review', command=self.show_practice_review).pack(side='right')
         ttk.Button(overlay_row, text='Retry services', command=self.retry_services).pack(side='right')
+
+    def navigate_answer(self, direction):
+        if self.answer_frozen:
+            return
+        entry = self.answer_history.selected
+        if entry:
+            self._entry_scroll[entry['id']] = self.answer.yview()[0]
+            self._entry_scroll = {k:v for k,v in self._entry_scroll.items() if any(e['id'] == k for e in self.answer_history.entries)}
+        self.answer_history.navigate(direction)
+        self._render_history()
+
+    def _render_history(self):
+        entry = self.answer_history.selected
+        if entry and not self.answer_frozen:
+            self.question.delete('1.0', 'end')
+            self.question.insert('1.0', entry['question'])
+            self.answer.delete('1.0', 'end')
+            self.answer.insert('1.0', entry['answer'])
+            self.answer.yview_moveto(self._entry_scroll.get(entry['id'], 0))
+        state = self.answer_history.state()
+        self.nav_position.set(state['label'])
+        for direction in ('previous', 'next'):
+            self.nav_buttons[direction].configure(state='normal' if state[direction] else 'disabled')
 
     def restore_interactive(self):
         self.interactive_serial += 1
@@ -362,7 +397,13 @@ class InterviewAssistantApp(tk.Tk):
             'context': 'Context selection', 'generation_queue': 'Answer queue',
             'model_queue_seconds': 'Waiting for model warmup',
             'load_seconds': 'Ollama model load', 'prompt_seconds': 'Ollama prompt processing',
-            'first_token_seconds': 'Ollama first token (includes load/prompt)',
+            'first_token_seconds': 'First displayed response',
+            'model_first_token_seconds': 'Model first token',
+            'first_validated_chunk_seconds': 'First validated personal sentence',
+            'classification_seconds': 'Intent classification', 'retrieval_seconds': 'Context retrieval',
+            'prompt_build_seconds': 'Prompt construction (includes classification/retrieval)',
+            'fact_selection_seconds': 'Fact selection inference (not used)',
+            'entity_resolution': 'Entity resolution', 'validation_seconds': 'Answer review checks',
             'decode_seconds': 'Ollama token generation', 'generation_seconds': 'Ollama whole request',
             'overlay_apply': 'Overlay update', 'overlay_to_paint': 'Overlay delivery to paint dispatch',
         }
@@ -407,11 +448,12 @@ class InterviewAssistantApp(tk.Tk):
         self.freeze_var.set(frozen)
         if frozen:
             self._frozen_text = self.answer.get('1.0', 'end-1c')
-            self._frozen_question = self._question_text
+            self._frozen_question = self.question.get('1.0', 'end-1c')
             self._frozen_question_partial = self._question_partial
         else:
             self.answer.delete('1.0', 'end')
             self.answer.insert('1.0', self._answer_text)
+            self._render_history()
             self.answer_next_held()
 
     def answer_next_held(self):
@@ -429,7 +471,7 @@ class InterviewAssistantApp(tk.Tk):
         self._enqueue_question(question, confirmed=True)
 
     def _display_question(self, question, partial=False):
-        if self.answer_frozen:
+        if self.answer_frozen or self.answer_history.view_id is not None:
             return
         self._question_partial = partial
         if question != self._question_text:
@@ -474,6 +516,8 @@ class InterviewAssistantApp(tk.Tk):
                 self.clear_all()
             if event.get('dismiss_held') and self.deferred_questions:
                 self.deferred_questions.pop(0)
+            if event.get('navigate'):
+                self.navigate_answer(event['navigate'])
             if event.get('next_held'):
                 self.answer_next_held()
             if 'render_metrics' in event:
@@ -488,13 +532,19 @@ class InterviewAssistantApp(tk.Tk):
                 self.overlay.close()
         self.deferred_button.configure(text=f'Next held question ({len(self.deferred_questions)})')
         self.status_label.set(self._overlay_status_text())
+        viewed = self.answer_history.selected
+        navigation = self.answer_history.state()
+        self.nav_position.set(navigation['label'])
+        for direction in ('previous', 'next'):
+            self.nav_buttons[direction].configure(state='normal' if navigation[direction] else 'disabled')
         self.overlay.publish(dict(
+            navigation=navigation, display_entry_id=viewed['id'] if viewed else None,
             visible=self.overlay_visible, preferences=dict(self.overlay_preferences),
             interactive_serial=self.interactive_serial,
             restore_serial=self._overlay_restore_serial,
-            question=self._frozen_question if self.answer_frozen else self._question_text,
+            question=self._frozen_question if self.answer_frozen else (viewed['question'] if viewed else self._question_text),
             question_partial=self._frozen_question_partial if self.answer_frozen else self._question_partial,
-            answer=self._frozen_text if self.answer_frozen else self._answer_text,
+            answer=self._frozen_text if self.answer_frozen else (viewed['answer'] if viewed else self._answer_text),
             frozen=self.answer_frozen, held_count=len(self.deferred_questions),
             status=self._overlay_status_text(),
         ))
@@ -734,7 +784,7 @@ class InterviewAssistantApp(tk.Tk):
                 seconds = time.perf_counter() - started
                 validation_started = time.perf_counter()
                 if self.practice_enabled and final:
-                    self.events.put(('practice_transcript', (self.capture_session, result, speech_intent(result))))
+                    self.events.put(('practice_transcript', (self.capture_session, result, speech_intent(result), dict(getattr(self.transcriber, 'last_confidence', {})))))
                 cleaned = result.strip() if speech_intent(result) == 'checkin' else clean_interviewer_text(result)
                 if (utterance_id[0] != self.capture_session
                         or reset_epoch != self.audio_reset_epoch):
@@ -900,27 +950,69 @@ class InterviewAssistantApp(tk.Tk):
                 self.deferred_questions[:] = self.deferred_questions[-8:]
             return
 
+        if confirmed and self.practice_enabled:
+            self.practice_data.pop('raw_question', None)
+            self.practice_data.pop('entity_corrections', None)
+        if not confirmed:
+            from entity_resolution import resolve_entities
+            resolution_started = time.perf_counter()
+            raw_question = question
+            question, corrections = resolve_entities(question, self.context_data, self.history[-1].get('active_entity', '') if self.history else '')
+            self.stage_timings.record(entity_resolution=time.perf_counter() - resolution_started)
+            if self.practice_enabled:
+                self.practice_data.update(raw_question=raw_question, corrected_question=question, entity_corrections=corrections)
         decision = understand(question, self.context_data, self.history)
         if decision.route in ('preserve', 'ignore') or (decision.route in ('wait', 'hold') and not confirmed):
             if decision.route == 'hold':
                 self.deferred_questions.append(question)
                 self.deferred_questions[:] = self.deferred_questions[-8:]
-                self.status.set('Question held; use Next to review it.')
+                if decision.unresolved_reference:
+                    with self.history_lock:
+                        self.history.append(dict(question=question, answer='', category='uncertain', active_entity=''))
+                        self.history = self.history[-4:]
+                    self.status.set('Please clarify the project, company, or earlier topic you mean.')
+                else:
+                    self.status.set('Question held; use Next to review it.')
             return
         if decision.route == 'action':
-            self.requests.advance()
+            action_id = self.requests.advance()
+            self.answer_history.accept(action_id, question)
+            if self.answer_history.view_id is None:
+                self._display_question(question)
             self.answer_in_progress.clear()
             cue = 'Practice action: ' + question.rstrip('.?') + '. Do this yourself when ready.'
             self.events.put(('answer_reset', self.requests.current))
-            self.events.put(('answer_token', (self.requests.current, cue)))
+            self.events.put(('answer_token', (action_id, cue)))
+            self.events.put(('answer_complete', action_id))
             return
 
         if self.answer_in_progress.is_set() and normalize_phrase(question) == self._active_question:
             return
-        self._display_question(question)
+        if self.answer_history.view_id is None:
+            self._display_question(question)
         self._active_question = normalize_phrase(question)
 
         request_id = self.requests.advance()
+        self.answer_history.accept(request_id, question)
+        with self.history_lock:
+            prior = list(self.history)
+            category = prior[-1].get('category', 'technical') if decision.intent == 'followup' and prior else decision.intent
+            self._request_history = (request_id, prior)
+            self.history.append(dict(question=question, answer='', category=category,
+                active_entity=decision.active_entity, retrieval_question=decision.active_entity or question,
+                request_id=request_id))
+            accepted = self.history[-1]
+            previous = prior[-1] if prior else {}
+            for key in ('active_project', 'active_employer', 'prospective_employer'):
+                accepted[key] = previous.get(key, '')
+            kind = next((s.kind for s in self.context_data.sections if s.entity == decision.active_entity), '')
+            key = {'project': 'active_project', 'company': 'prospective_employer',
+                   'internship': 'active_employer', 'employment': 'active_employer'}.get(kind)
+            if key: accepted[key] = decision.active_entity
+            accepted['active_topic'] = decision.active_entity or question
+            accepted['named_entities'] = list(dict.fromkeys(s.entity for s in self.context_data.sections
+                if s.entity != 'candidate' and entity_matches(s.entity, question)))
+            self.history = self.history[-4:]
         self.events.put(("answer_reset", request_id))
 
         # The common introduction is assembled strictly from the loaded
@@ -974,8 +1066,12 @@ class InterviewAssistantApp(tk.Tk):
         if not self.requests.is_current(request_id):
             return
         with self.history_lock:
-            history = list(self.history)
+            saved = getattr(self, '_request_history', (None, []))
+            history = list(saved[1]) if saved[0] == request_id else list(self.history)
         started = time.perf_counter()
+        self.stage_timings.clear('model_first_token_seconds', 'first_validated_chunk_seconds',
+                                 'validation_seconds', 'first_sentence_seconds', 'first_token_seconds',
+                                 'generation_seconds', 'load_seconds', 'prompt_seconds', 'decode_seconds')
         self.stage_timings.record(generation_queue=started - queued_at)
         refreshed = load_context(ROOT / 'context')
         if getattr(refreshed, 'revision', None) != getattr(self.context_data, 'revision', None):
@@ -992,7 +1088,10 @@ class InterviewAssistantApp(tk.Tk):
             num_ctx=self.ollama.num_ctx, max_answer_tokens=max(self.ollama.max_tokens, 400),
             diagnostics=diagnostics,
         )
-        self.stage_timings.record(context=time.perf_counter() - started)
+        self.stage_timings.record(context=time.perf_counter() - started,
+                                  classification_seconds=diagnostics['classification_seconds'],
+                                  retrieval_seconds=diagnostics['retrieval_seconds'],
+                                  prompt_build_seconds=diagnostics['prompt_build_seconds'], fact_selection_seconds=0)
         if self.practice_enabled:
             self.events.put(('practice_request', (request_id, question, json.dumps(messages, ensure_ascii=False), category, diagnostics)))
         self.events.put(("status_answer", (request_id, "Generating")))
@@ -1003,15 +1102,18 @@ class InterviewAssistantApp(tk.Tk):
             provisional = {
                 "question": question, "answer": "", "category": category,
                 "retrieval_question": anchor[-800:],
-                "active_entity": diagnostics.get("active_entity") or next((section.entity for section in getattr(self.context_data, "sections", []) if f"{section.source}:{section.line}" in diagnostics.get("selected_sources", [])), ""),
+                "active_entity": diagnostics.get("active_entity", ""),
             }
             evidence = json.loads(messages[-1]['content'])
-            provisional['active_project'] = provisional['active_entity'] if category == 'project' else ''
-            provisional['active_employer'] = provisional['active_entity'] if category in ('employment', 'internship') else ''
             provisional.update(turn_state(question, '\n'.join(f['text'] for f in evidence['candidate_facts']),
                                            provisional['active_entity'], self.history[-1] if self.history else None))
             if self.requests.is_current(request_id):
-                self.history.append(provisional)
+                existing = next((t for t in self.history if t.get('request_id') == request_id), None)
+                if existing is not None:
+                    existing.update(provisional)
+                    provisional = existing
+                else:
+                    self.history.append(provisional)
                 self.history = self.history[-4:]
         try:
             answer, metrics = generate(
@@ -1051,6 +1153,7 @@ class InterviewAssistantApp(tk.Tk):
                 status = 'Answer reached the token limit; ask for the remaining part.'
             if warnings:
                 status = 'Check this answer against your notes; some claims may be unsupported.'
+            self.events.put(('answer_complete', request_id))
             self.events.put(('status_answer', (request_id, status)))
         except OllamaError as exc:
             if self.requests.is_current(request_id):
@@ -1074,7 +1177,9 @@ class InterviewAssistantApp(tk.Tk):
 
         self.input_epoch += 1
         self.manual_question_epoch += 1
-        self._enqueue_question(text)
+        self._enqueue_question(text, confirmed=True)
+        if self.answer_history.view_id is not None:
+            self._render_history()
 
     def reload_context(self):
         try:
@@ -1104,6 +1209,7 @@ class InterviewAssistantApp(tk.Tk):
         self._audio_notice_until = 0.0
         self.deferred_questions.clear()
         self._answer_text = ''
+        self.answer_history = AnswerHistory()
         self._frozen_text = ''
         self._question_text = self._frozen_question = ''
         self._question_partial = self._frozen_question_partial = False
@@ -1132,8 +1238,9 @@ class InterviewAssistantApp(tk.Tk):
             for _ in range(400):
                 kind, payload = self.events.get_nowait()
                 if kind == 'practice_transcript':
-                    session, transcript, decision = payload
+                    session, transcript, decision = payload[:3]
                     if self.practice_enabled and session == self.capture_session:
+                        self.practice_data['stt_confidence'] = payload[3] if len(payload) > 3 else {}
                         self.practice_data.update(transcript=transcript, decision=decision, source=self.capture.mode if self.capture else 'stopped')
                         if transcript.strip():
                             self.practice_data['last_nonempty_transcript'] = transcript
@@ -1157,7 +1264,8 @@ class InterviewAssistantApp(tk.Tk):
                     if (reset_epoch == self.audio_reset_epoch
                             and manual_epoch == self.manual_question_epoch):
                         intent = speech_intent(question)
-                        if intent == 'question' or understand(question, self.context_data, self.history).route == 'action':
+                        decision = understand(question, self.context_data, self.history)
+                        if intent in ('question', 'uncertain') or decision.unresolved_reference or decision.route in ('action', 'personal', 'technical', 'hypothetical'):
                             if normalize_phrase(question) != self._active_question:
                                 self._enqueue_question(question)
                         elif intent in ('checkin', 'uncertain'):
@@ -1214,18 +1322,22 @@ class InterviewAssistantApp(tk.Tk):
                 elif kind == "answer_reset":
                     if self.requests.is_current(payload):
                         self._answer_text = ''
-                        if not self.answer_frozen:
+                        if not self.answer_frozen and self.answer_history.view_id is None:
                             self.answer.delete("1.0", "end")
                         self.timing.set("—")
                 elif kind == "answer_token":
                     request_id, token = payload
                     if self.requests.is_current(request_id):
                         self._answer_text += token
+                        self.answer_history.append(request_id, token)
                         if self.practice_enabled:
                             self.practice_data['generated_answer'] = self._answer_text
-                        if not self.answer_frozen:
+                        if not self.answer_frozen and self.answer_history.view_id is None:
+                            position = self.answer.yview()[0]
                             self.answer.insert("end", token)
-                            self.answer.see("end")
+                            self.answer.yview_moveto(position)
+                elif kind == 'answer_complete':
+                    if self.requests.is_current(payload): self.answer_history.finish(payload)
                 elif kind == "stt_timing":
                     self.timing.set(f"STT {float(payload):.1f}s")
                 elif kind == "first_token_timing":
@@ -1244,6 +1356,7 @@ class InterviewAssistantApp(tk.Tk):
                     request_id, message = payload[:2]
                     if self.requests.is_current(request_id):
                         self._error_stage = payload[2] if len(payload) > 2 else 'answer'
+                        self.answer_history.finish(request_id, 'error')
                         self.last_error = message
                         self.status.set("Couldn't finish the answer. See Practice review or Timing details.")
                 elif kind == "error":

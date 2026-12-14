@@ -1,3 +1,200 @@
+# COPY BACK TO CHATGPT - SPEECH, INTELLIGENCE AND UX AUDIT
+
+13 December 2026. The latest independent human mock scored **58/100**. The earlier **83.7/100** came from Codex reviewing typed questions. The 85/100 human target still requires a new independently graded mock.
+
+1. **Root causes.** Typed input bypassed Whisper and live acceptance. A missed name could leave subsequent references unresolved. Retrieval could promote a project merely because its excerpt ranked first. Personal generation withheld every token until completion. Freeze held incoming questions, and browsing lacked an independent display position.
+2. **Implementation.** The app records topic state when it accepts a question, separates browsing from inference, repairs ambiguous speech using local vocabulary and displays validated personal sentences during generation.
+3. **Files.** Runtime changes span app.py, session_state.py, overlay_window.py, entity_resolution.py, transcriber.py, interview_intelligence.py, context_index.py, prompting.py and answer_engine.py. README.md documents the controls. New checks and model runs are in tests/test_refinement.py, tests/refinement_live_lab.py and tests/refinement_generalization_lab.py, alongside updates to test_intelligence.py and test_overlay.py. Historical changes and tests from the preceding pass appear below.
+4. **Speech examples.** In explicit name slots, Full Tebra and Full Tivra resolved to Faultivra, Cordal AI and Cordalei to Caudal AI, My ABU to Mayabu, and A Thor AI to Ethara AI. Docket changed to docker alongside image and container. The courthouse docket stayed intact. These are transcript-level regression cases. Practice review retains the original transcript and corrected question.
+5. **Paired Whisper trial.** Both CPU/int8 models received the same 15 synthesized clips, totaling 274 reference words. Base had 9 raw word errors and 2 after correction, recovered 4/5 names, recognized 17/17 technical terms, and took a median 0.720 s per clip. Small had 7 raw errors and 4 after correction, recovered 2/5 names, recognized 17/17 terms, and took 2.159 s. CPU time totaled 40.7 and 125.1 seconds respectively. Small recovered Mayabu from Mayabue. Base heard my review. No human speech samples were available.
+6. **Conversation.** Accepted questions establish project and employer scope. Generated answers cannot select the next topic. Separate fields track the project, employer and prospective employer. Explicit comparisons can retrieve both companies. The typed run retained Mayabu for the PostgreSQL follow-up, moved to Faultivra on request, distinguished Caudal from Ethara, and treated micro1 as prospective.
+7. **Actual generated excerpts.** An earlier run described ?SQLite for development reports.? After the prompt change, the live answer said ?I also handled Docker cleanup, WSL coordination, and crash recovery.? It then proposed SQLite persistence. That removed the false purpose but still spent time on an unrequested proposal. The revised isolation answer placed phantom reads under ?the same condition,? correcting the earlier different-query explanation.
+8. **Naturalness and grounding.** First-person delivery improved in examples such as ?At Caudal AI, I evaluated AI systems by reviewing code repositories.? The guard drops unsupported denials and checks personal numbers and prospective employment claims. Some answers still extrapolate tool integrations, switch from past experience to advice, or omit the personal half of a question. A lexical check cannot verify all claims.
+9. **Streaming.** Personal answers now deliver each completed and checked sentence through the existing model stream. The first introduction in the typed app run emitted a sentence at 17.26 s and completed at 27.20 s. Current can display the prefix while inference continues. Cancellation drops the pending sentence.
+10. **Navigation.** Each of 13 pinned typed trials retained its displayed pair while the next answer generated. Current matched the latest text on all 15 trials. The spoken run also recorded zero unexpected changes to pinned pairs. Integration tests exercised multiple arrivals, an unfinished prefix, supersession, late tokens, Clear, scroll restoration and native Qt navigation. Freeze remains an explicit hold.
+11. **Fixed 15 questions.** All 15 typed questions generated answers. Reviewer assessment: satisfactory Q1, Q2, Q5, Q9-Q14; partial Q3, Q4, Q6-Q8 and Q15. Q3 inferred tool integrations, Q4 substituted proposals for past steps, Q6 left the present database unclear, Q7 added a proposal, Q8 omitted useful professional detail, and Q15 skipped the experience question. Synthetic speech through the actual application workers completed 12/15. Q3, Q4 and Q6 failed to produce answers. Losing Mayabu affected more than one turn. Completion counts measure delivery only.
+12. **Fresh profiles.** Two fresh profiles, eight real outputs. Five answered the central question, including the missing-timestamp follow-up, the two-employer comparison and prospective Northstar role. One answer skipped the Scala experience question, one lost a project reference, and one incorrectly described checksums and hashes as unique and implied a hash alone authenticates data. A targeted rerun after repairing the project reference correctly identified the desktop viewer and its lack of web-service deployment, though it broadened that to no online deployment. The eight original results retain their first-run assessment. All five empty-context technical questions Q10-Q14 generated substantive answers. The oracle answer correctly defined its reference role and then imprecisely said it sets the goal.
+13. **Latency.** Typed medians were 0.60 ms for classification, 0.38 ms for retrieval, 1.77 ms for prompt construction including both, 6.57 s for model prompt processing and 18.18 s for complete generation. Across nine personal questions, model first token was 7.38 s, first validated sentence 12.00 s and review cost 1.61 ms. For the 12 completed spoken trials, median STT was 1.110 s, finalization wait 210 ms, question validation 0.51 ms, entity correction 1.08 ms and overlay update 0.17 ms. All 12 delivered a prefix before completion. A fresh device speech-end delay was unavailable in virtual replay. The last measured overlay delivery to paint dispatch was 22 ms. A test harness briefly counted old UI text as a new prefix on some typed turns. Those UI samples were excluded. The median wall-clock speed target remains unproven.
+14. **Regression and integration.** 161 regression tests passed. Both application runs used real Tk, local model workers and synthetic evaluation input. The typed run finished with its Qt process alive and zero callback errors. The spoken trial used virtual capture segmentation. Device loopback evidence from the earlier pass appears below.
+15. **Configuration.** Keep base.en CPU/int8, 500 ms capture buffer, 100 ms reads, RMS 0.012 and the existing discontinuity protection. The measured trial favors base overall. Selective retranscription needs more independent evidence before enabling an extra model. Startup remains `.\.venv\Scripts\python.exe app.py`.
+16. **Remaining work.** Run a consented human mock with the same 15 questions and score it independently. For each missed name, compare raw Whisper output, corrected subject and accepted topic. Prioritize recovery after an unresolved project and grounded answers to mixed experience/advice questions. Repeat with unseen names and ordinary mistaken-word controls before adjusting correction thresholds. Human naturalness, accent robustness and an 85/100 score remain unverified.
+
+# COPY BACK TO CHATGPT - CRITICAL INTELLIGENCE AND SPEECH RECOGNITION AUDIT
+
+Completed 11 December 2026 (Asia/Calcutta). **Substantial changes are implemented, but the answer-quality acceptance targets are NOT met.** The final full typed sequence received **83.7/100 and 8/15 fully satisfactory answers in Codex's own review**, not independent human evaluation. This is not directly comparable to the user's independently reported 32/100. Passing software tests does not establish factual answer quality.
+
+## 1. Confirmed causes and pipeline evidence
+
+- The actual context directory is `C:\Users\anujk\Desktop\local_interview_assistant\context`. All eight intended files load: `profile.txt`, `resume.txt`, `projects.txt`, `internships.txt`, `skills.txt`, `company.txt`, `job_description.txt`, and `extra_notes.txt`. The final snapshot has 54 sections. Its content hash remains `db033ffd38e8dfc9211c8e79acc928a46028492f0d843b24c830fb1b43ecb7aa`. **No personal context file was edited.** README/AUDIT/source documentation is not indexed. The context's own interview-assistant project description is intentional candidate material.
+- Typed Q3 was classified as system design before recognizing its personal project question. Retrieval supplied **zero project excerpts**, and real Ollama answered that it lacked information about Mayabu. The initial descriptive-title hypothesis was not confirmed for Mayabu: it was indexed; routing was the decisive failure.
+- Employer matching required the full `Caudal AI / AirDawg Labs` name, missing the shorter spoken alias. `FREELANCE / CONTRACT:` did not establish a new entity boundary, so contract dates/work were attributed to the preceding employer and reported as conflicts.
+- The personal selector admitted at most three fact IDs and rendered literal excerpts with ?My notes say.? Missing facets and unequal wording could override the entire response. Two compatible education descriptions replaced the introduction with a conflict warning.
+- Byte-per-token budgeting unnecessarily discarded useful excerpts. Broad introduction snippets displaced employer-specific details; comparison budgeting could evict the active project. These were observed in the actual JSON sent to Ollama, not inferred from answer wording alone.
+- Reference routing missed possessives/comparisons and sometimes treated an independent technical question as a follow-up. An unrecognized project in speech could instead retrieve professional work and contaminate subsequent questions.
+- The actual audio acceptance gate could defer an uncertain transcript before name resolution ran. This now reaches the resolver before the final routing decision. Recognized background statements still remain subject to speech gating.
+- Even with relevant excerpts, Qwen3 4B can infer unsupported implementation details or make technical mistakes. Routing repairs alone do not eliminate this model behavior.
+
+## 2. Implemented changes
+
+Personal responses now use **one grounded prose request**, with short candidate-perspective instructions, preserved source/entity labels, and no fact-selection inference call. General technical questions use model knowledge and relevant offline references without requiring candidate facts. Hypothetical advice remains distinguishable from completed work. Personal prose is buffered for cancellation and review before display; technical prose still streams.
+
+A narrow deterministic denial guard qualifies unsupported categorical negatives while preserving supported content. Advisory review records suspicious claims and internal-source language. **Neither mechanism is a semantic fact verifier. Positive hallucinations remain possible.** The old excerpt renderer remains only for compatibility/testing, not normal response generation.
+
+Retrieval now supports employer aliases, contract boundaries, Markdown headings/bullets, prose sections, and distinct same-stem TXT/Markdown files. Introductions prioritize identity plus actual professional sections. Comparisons offer the active project and each requested entity before extra detail. Whole sections are budgeted; the English token estimate is approximate, not an exact tokenizer guarantee. Source locations, omitted sections, conflicts, and timing details remain in Practice review.
+
+Question-only conversation references replace generated-answer text in prompts. Accepted questions retain bounded topic state before answer success; unresolved explicit project changes clear the active entity instead of borrowing another topic. State remains capped at four RAM-only turns. Existing refresh invalidation, stale-request protection, cancellation, and queue bounds remain.
+
+Context-derived spelling/consonant similarity repairs names only in explicit name slots, with a competing-candidate margin and an additional shared-suffix signal for some phonetic matches. Scores are heuristic similarities, not calibrated confidence probabilities. Raw transcripts remain in RAM in Practice review. No company/project name is hardcoded in runtime logic. Vocabulary extraction includes additional technical field labels, but blanket Whisper hints remain disabled.
+
+Offline reference cards now distinguish image/container semantics, isolation phenomena versus serialization failures, benchmark oracle/verifier/reward roles, weak verifiers/reward hacking, and product identity versus similarity. Generic ?leakage? no longer retrieves machine-learning advice for spectral leakage. Sources reviewed include [Docker](https://docs.docker.com/learn/content/what-is-a-container/), [PostgreSQL isolation](https://www.postgresql.org/docs/current/transaction-iso.html), [Harbor tasks](https://docs.harborframework.com/tasks/overview), and [SciPy spectral analysis](https://docs.scipy.org/doc/scipy/tutorial/signal.html#spectral-analysis). Runtime remains offline.
+
+## 3. Actual generated before/after examples
+
+These are excerpts from real local Ollama responses, not expected-answer fixtures.
+
+| Question | Before | After / remaining issue |
+| --- | --- | --- |
+| Mayabu purpose/design | ?I don't have information about Mayabu or any application related to it.? | ?I worked on Mayabu, a personal project started in January 2026, to help users compare products and pricing across retailers.? The same final answer also inferred collection via REST APIs: still unsupported. |
+| Introduction | ?My notes give these descriptions of Education?? followed by two compatible variants | ?I'm currently working as an independent AI Benchmark & Evaluation Engineer, focusing on designing technical tasks and environments for coding agents.? Correct employer-specific context now reaches generation. |
+| Employer comparison | ?The requested detail isn't established in my notes.? | ?At Caudal AI, I evaluated AI systems by reviewing code repositories, reproducing issues in Docker/Linux environments, and analyzing agent execution logs?? followed by a supported Ethara data/evaluation comparison. |
+| Oracle/verifier/reward | Oracle ?provides perfect, ideal actions for any state? | Oracle is ?a known reference implementation that proves a task is solvable, not a perfect policy for all states.? |
+| Unknown professional tooling | ?No, I haven't professionally used OpenFOAM or Gmsh.? despite absent confirmation | ?I'd need to confirm that detail. If tasked with a software engineering project involving one of these tools?? followed by a hypothetical approach. |
+
+Remaining concrete errors include ?SQLite for development reports? in Q7, unsupported certainty about earlier PostgreSQL use in Q6, and an overstated simulation-versus-evaluation distinction in Q8. Q6 still uses ?not documented.? Q7 has a vague qualification introduced by the denial guard. Naturalness improved, but is not uniformly satisfactory.
+
+## 4. Fixed 15-question benchmark: actual answer review
+
+Run A used all 15 supplied questions sequentially, unchanged candidate files, real Ollama, and bounded history. Rubric: relevance, personal factual support, technical correctness, completeness, and naturalness, each 0?4. Scores below total **251/300 = 83.7/100**. ?Satisfactory? requires useful complete coverage without a material grounding/technical defect; it is not a keyword check.
+
+Run B used all 15 questions with Windows synthetic speech, the actual capture segmenter at saved settings, Whisper, name resolution, routing, retrieval, and Ollama. Segments from each known reference clip were joined in the harness. This **does not prove automatic grouping of an unrestricted live multi-question conversation**, and is not real human speech validation.
+
+| # | Topic | Typed /20 | Typed assessment | Spoken assessment |
+| --- | --- | ---: | --- | --- |
+| 1 | Introduction | 20 | Satisfactory; correct profile and professional roles | Satisfactory |
+| 2 | micro1 alignment | 19 | Satisfactory; supported motivation and relevant work | Satisfactory despite ?Micro One? transcript |
+| 3 | Mayabu design | 14 | Partial; relevant facts but inferred REST acquisition/integration | Clarification: ?my review? was not confidently resolved |
+| 4 | Project challenge | 14 | Partial; challenge supported, approach hypothetical and technically overconfident | Clarification; unresolved project retained |
+| 5 | Product matching improvement | 19 | Satisfactory; identity attributes, identifiers, hard negatives, abstention | Satisfactory general hypothetical explanation |
+| 6 | PostgreSQL/current architecture | 12 | Partial; overstates earlier use; current architecture still unknown | Clarification; no unrelated project substituted |
+| 7 | Faultivra | 13 | Partial; core work retrieved, unsupported SQLite purpose and vague qualification | Partial; correct project, same SQLite inference |
+| 8 | Personal versus professional work | 15 | Partial; both contexts retrieved, distinction overstated | Partial; identities correct, distinction remains simplified |
+| 9 | Caudal versus Ethara | 20 | Satisfactory; correct employer boundaries | Satisfactory after both names resolve |
+| 10 | Passing tests, incorrect implementation | 19 | Satisfactory; spec/reference/verifier/held-out checks | Satisfactory |
+| 11 | Oracle/verifier/reward | 19 | Satisfactory; core concepts distinguished | Satisfactory |
+| 12 | Generators/yield/lists | 18 | Satisfactory; lazy production, suspension, memory use | Satisfactory; also mentions single-pass use |
+| 13 | Docker/reproducibility | 19 | Satisfactory; immutable image, instance, pinned dependencies and inputs | Satisfactory |
+| 14 | Isolation anomalies | 14 | Partial; says ?a different query? for phantoms instead of the same predicate | Satisfactory; correctly says ?same condition? |
+| 15 | Unconfirmed specialized tools | 16 | Partial; safe qualification, useful but generic approach | Partial; no unsupported categorical denial |
+
+Run A: **8 satisfactory, 7 partial, zero blanket refusals, zero project substitutions, at least four answers with unsupported/overstated personal claims (3, 6, 7, 8), one material technical-definition error (14).** There are zero explicit AI-self descriptions, but source-availability wording and a vague qualification remain. Zero blanket refusals must not be interpreted as perfectly calibrated uncertainty.
+
+Run B: **9 satisfactory, 3 partial, 3 clarification-only responses**. One unresolved project name prevented Q3/Q4/Q6 from being answered. This is safer than the earlier run's incorrect substitution of professional benchmark work, but does not meet the practical hearing target. No user clarification was injected to make this fixed sequence pass.
+
+## 5. Speech comparison and examples
+
+Final paired comparison: the same 15 synthetic clips per model, 274 normalized reference words, CPU/int8, beam size 1, no vocabulary hints. Both models were already cached; no model download was needed. The final comparison ran without concurrent LLM inference. Earlier overlapped timings were excluded from this comparison.
+
+| Metric | base.en | small.en |
+| --- | ---: | ---: |
+| Raw WER | 9/274 = 3.28% | 7/274 = 2.55% |
+| WER after conservative entity resolution | 2/274 = 0.73% | 4/274 = 1.46% |
+| Exact named entities, raw ? resolved | 0/5 ? 4/5 | 0/5 ? 2/5 |
+| Complete normalized questions, raw ? resolved | 11/15 ? 14/15 | 11/15 ? 13/15 |
+| Target technical-term occurrences | 17/17 | 17/17 |
+| Median STT time | 0.595 s | 1.807 s |
+| Total process CPU for 15 transcriptions | 36.80 CPU-s | 107.38 CPU-s |
+| Maximum sampled process working set | 235.07 MiB | 437.20 MiB |
+| Median / maximum name-resolution time | 0.045 / 0.845 ms | 0.047 / 1.420 ms |
+
+RAM figures are sampled process working sets, not peak model-only memory. Entity counts require exact canonical names/recognized aliases, not merely phonetic intelligibility. Technical terms are a declared 17-occurrence fixture, not a universal terminology score. Full-clip comparison and separately synthesized/segmented Run B can produce different text variants: ?Micro 1? was repaired in the paired test, whereas Run B said ?Micro One.?
+
+Actual synthetic examples:
+
+- base.en: `fault Evra` ? `Faultivra`; `CODL AI` ? `Caudal AI`; `EtherAI` ? `Ethara AI`; `Micro 1` ? `micro1`.
+- base.en: `my review` remains unresolved; it is **not** blindly replaced with Mayabu.
+- small.en: `Mayabue` ? `Mayabu`, but `Kotl.ai` and `Ethereal.ai` remain unresolved.
+- The user's reported `My ABU` and `Full Tivra` also resolve in **text-only checks**. `Cordalei` and `A Thor AI` do not pass the conservative threshold. These checks are not evidence about the user's original recordings.
+
+No real-human/Indian-English recordings were available in the workspace. No new real-human WER, accent, background-noise, or microphone sensitivity accuracy claim is made. The paired 15-clip test is clean synthetic speech; Run B exercises generated pauses and multiple segments. Do not present it as a noisy human-interview benchmark.
+
+## 6. Empty-context and generalization evaluation
+
+Run C: five actual generated answers (Q10?Q14), **empty candidate context**, all five satisfactory in Codex review, zero refusals. Median completion 11.346 s. Correct technical responses do not depend on resume facts. Their wording can still vary, as Q14 in Run A demonstrated.
+
+Run D: nine newly authored questions across two fictional profiles, unfamiliar projects/employers, Go/Julia/R/C# work, DNS, concurrency, Erlang, and signal processing. Initial review: **4/9 satisfactory**. Observed failures were retained:
+
+- Concurrent ledger design overpromised exactly-once/in-order behavior without a complete atomicity protocol.
+- Employer comparison invented an environmental-monitoring domain.
+- The denial guard initially removed a supported no-field-deployment clause, leaving only a qualification.
+- Mutex/semaphore output overgeneralized race prevention and count behavior.
+- Spectral-leakage output included irrelevant sampling/overlap advice; retrieval had supplied an unrelated ML-leakage card.
+
+Two targeted corrections followed the complete sequences: preserve an explicitly supported negative clause within a longer sentence, and disambiguate the ML reference term to ?data leakage.? Real Ollama retests produced:
+
+> ?I'd need to confirm that detail. The project involved analyzing synthetic tidal observations in an R notebook and had no field deployment.?
+
+> ?I would choose a window based on the signal's nature and the desired trade-off between main lobe width and side lobe level.?
+
+The spectral retest used no unrelated ML card. Counting these targeted retests gives **5/9 satisfactory**, but that is **not an untouched holdout score**. The final tiny guard/reference changes were tested specifically, not followed by another complete 30-answer rerun. The final GUI speech-gate change is separately regression-tested with an uncertain, misspelled project question.
+
+## 7. Stage timings and real integration
+
+Final Run A medians (15 real requests):
+
+| Stage | Measurement |
+| --- | ---: |
+| Speech end | 0.9 s in virtual capture; absent from typed run |
+| Whisper | 0.595 s in isolated base.en comparison |
+| Entity resolution | 0.045 ms in paired speech comparison |
+| Intent classification | 0.803 ms |
+| Context retrieval | 0.278 ms |
+| Separate fact-selection inference | **0 calls / 0 s** |
+| Prompt construction | 1.531 ms, includes classification/retrieval |
+| Ollama prompt processing | 4.452 s |
+| Model first token | 4.634 s |
+| First response callback | 8.890 s; personal responses wait for review |
+| Complete answer | 15.620 s |
+| Deterministic answer review | 0.412 ms median across all 15 |
+| Native overlay delivery-to-paint | 34.3 ms in separate live loopback test |
+
+First callback is not a direct measurement of semantic usefulness or a GUI paint. Technical first-sentence timing and personal buffered completion differ. The first typed request took 36.280 s, including 7.667 s model loading and 16.487 s prompt processing. No global latency improvement is claimed. The user's 17.8 s reading/speaking-inclusive observation is not a comparable inference baseline.
+
+Run B's 12 generated answers completed in a median 12.956 s after transcription; three clarification responses use no model. Do not count those instant clarifications as successful speed improvements. The saved completion grace is 0.2 s; it was not separately sampled in the final live run.
+
+Earlier development runs overlapped inference requests and are not valid before/after latency controls. An earlier typed sequence also recorded two real TimeoutErrors, one with an anomalous 12,786 s wall-clock interval and another at 221 s. Their cause is unconfirmed; they are not ordinary inference-duration estimates. Separate retries succeeded. The final full typed and spoken sequences had no request errors.
+
+Real Tk/Qt/Ollama/Whisper/WASAPI integration passed: startup, typed response, personal response, two follow-ups, cancellation, injected closed-port failure, recovery, Practice review, and overlay display. Widget text matched every successful generated response. Cancellation superseded the old request, queue size returned to zero, and recovery produced an answer in 9.992 s.
+
+Synthetic speaker ? actual system loopback ? capture ? Whisper ? answer ? overlay: **10/10 accepted words, 13.854 s from playback start to completion, 0.470 s STT, zero discontinuities/damaged utterances/drops, zero Tk callback errors**. The saved threshold 0.012 and 500 ms buffer were used. No new human microphone or long-duration soak test was performed.
+
+## 8. Regression, files, configuration, and remaining work
+
+Final command `.\.venv\Scripts\python.exe -m unittest discover -s tests -q`: **150 passed, zero failures/skips, 7.764 s**. Compilation and `git diff --check` passed. Legacy renderer checks remain; three generation expectations were updated to test the new prose/buffering behavior rather than claim validated fact-ID output. New tests cover retrieval boundaries, unresolved topics, aliases, budgets, context refresh/formatting, speech gating, denials, and reference disambiguation.
+
+Modified: `answer_engine.py`, `app.py`, `context_index.py`, `interview_intelligence.py`, `prompting.py`, `technical_knowledge.json`, `tests/audio_lab.py`, `tests/test_intelligence.py`, `README.md`, `AUDIT_REPORT.md`.
+
+Added: `entity_resolution.py`, `tests/standard_questions.json`, `tests/standard_lab.py`, `tests/standard_audio_lab.py`, `tests/practical_generalization_lab.py`, `tests/test_practical_quality.py`.
+
+`config.json` already had an overlay x-position change when work began; that user change was preserved. No model/audio preference or candidate file was changed. GUI controls, Freeze/Follow, pass-through, streaming placement, capture visibility controls, cancellation, reconnection, discontinuity handling, and RAM-only conversation storage remain. Physical controls across every recorder/display combination were not manually revalidated.
+
+**Recommended configuration remains:** `qwen3:4b-instruct-2507-q4_K_M`, Whisper `base.en`, CPU/int8, RMS 0.012, 500 ms buffer, 100 ms reads, 0.9 s end silence, blanket vocabulary hints off. Retain the startup command:
+
+```powershell
+.\.venv\Scripts\python.exe app.py
+```
+
+Rejected/deferred: restoring the restrictive ID-only renderer; retaining unconstrained long personal answers; using generated answers as factual history; blanket vocabulary prompting; switching globally to small.en; lowering microphone sensitivity without new human calibration; claiming speed gains from overlapping/cache-mismatched runs; downloading another answer model before isolating these pipeline defects.
+
+**Unmet targets:** 85/100, 12/15 satisfactory, zero unsupported personal claims, uniformly correct technical explanations, reliable real-human entity recognition, and demonstrated overall latency improvement. The code is better at using context and avoiding blanket refusals, but it is not certified as a reliably accurate interview answerer.
+
+Exact next steps: (1) repeat the same mock interview manually and inspect Q3/Q6/Q7/Q8/Q14 claims; (2) use consented real Indian-English clips with names, pauses, and noise to compare models and calibrate microphone sensitivity; (3) strengthen positive-claim support and narrowly test atomicity/semaphore reasoning, without treating lexical overlap as proof; (4) measure cold/warm first-display latency in isolated runs; (5) verify multi-segment automatic question grouping in a real spoken sequence. Correct the displayed name or type it when recognition remains ambiguous. Do not treat missing evidence as a claim of no experience.
+
+Normal operation still does not automatically save audio, transcripts, answers, or interview history. Opt-in lab responses were printed for requested review; numeric artifacts contain metrics/case IDs, not private responses. The excerpts above are saved only because this audit was explicitly requested. The application remains for independent practice and explicitly permitted assistance.
+
+Earlier entries below describe historical implementations and are superseded by this entry where behavior differs.
+
+---
+
 # COPY BACK TO CHATGPT - INTELLIGENCE AND MODEL OPTIMIZATION AUDIT
 
 Completed 10 December 2026 (Asia/Calcutta), following the 9 December reliability baseline. This entry describes only this intelligence pass; earlier audit entries remain below. **Implemented and validated. Keep the existing Qwen3 4B Instruct configuration. Personal grounding improved substantially; technical correctness remains limited. Microphone playback required audible output and temporary test sensitivity, not a saved configuration change.**

@@ -83,7 +83,7 @@ try {
                         np.arange(len(audio)), audio).astype(np.float32)
 
 
-def segmentation(audio, settings):
+def segmentation(audio, settings, *, include_audio=False):
     # Replay at a deterministic virtual capture clock, without touching a device.
     chunks = [audio[i:i+1600] for i in range(0, len(audio), 1600)] + [np.zeros(1600, dtype=np.float32)]*12
     chunks = [np.pad(x, (0, 1600-len(x))) for x in chunks]
@@ -100,7 +100,10 @@ def segmentation(audio, settings):
     with patch.object(capture, '_get_source', return_value=source), \
             patch('audio_capture.time.perf_counter', side_effect=lambda: clock[0]):
         capture._run()
-    return dict(final_chunks=len(finals), speech_end=[round(m['speech_end'], 4) for m in timings])
+    result = dict(final_chunks=len(finals), speech_end=[round(m['speech_end'], 4) for m in timings if 'speech_end' in m])
+    if include_audio:
+        result['audio_chunks'] = finals
+    return result
 
 
 def main():

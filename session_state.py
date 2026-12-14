@@ -6,6 +6,55 @@ import math
 import re
 
 
+class AnswerHistory:
+    """Bounded RAM-only display history. Navigation never changes requests."""
+    def __init__(self, limit=32):
+        self.limit = limit
+        self.entries = []
+        self.view_id = None
+
+    def accept(self, request_id, question):
+        for entry in self.entries:
+            if entry['status'] == 'generating': entry['status'] = 'superseded'
+        self.entries.append(dict(id=request_id, question=question, answer='', status='generating'))
+        self.entries[:] = self.entries[-self.limit:]
+        if self.view_id is not None and not any(e['id'] == self.view_id for e in self.entries):
+            self.view_id = self.entries[0]['id']
+
+    def append(self, request_id, token):
+        for entry in self.entries:
+            if entry['id'] == request_id and entry['status'] == 'generating':
+                entry['answer'] = (entry['answer'] + token)[:32000]
+
+    def finish(self, request_id, status='complete'):
+        for entry in self.entries:
+            if entry['id'] == request_id: entry['status'] = status
+
+    @property
+    def latest_complete(self):
+        return next((e for e in reversed(self.entries) if e['status'] == 'complete'), None)
+
+    @property
+    def selected(self):
+        return next((e for e in self.entries if e['id'] == self.view_id), self.entries[-1] if self.entries else None)
+
+    def navigate(self, direction):
+        if not self.entries: return
+        index = self.entries.index(self.selected)
+        if direction == 'current': self.view_id = None
+        elif direction == 'previous': self.view_id = self.entries[max(0, index-1)]['id']
+        elif direction == 'next':
+            index = min(len(self.entries)-1, index+1)
+            self.view_id = None if index == len(self.entries)-1 else self.entries[index]['id']
+
+    def state(self):
+        index = self.entries.index(self.selected) if self.entries else -1
+        count = len(self.entries)
+        return dict(position=index+1, count=count, newer=count-index-1,
+                    previous=index > 0, next=index < count-1,
+                    label=f'{index+1}/{count}' + (f' · {count-index-1} newer' if index < count-1 else ''))
+
+
 def turn_state(question, facts, entity, previous=None):
     """Compact topic metadata; callers retain at most four RAM-only turns."""
     text = question + '\n' + facts
@@ -50,6 +99,10 @@ class StageTimings:
             for key, value in seconds.items():
                 if isinstance(value, (int, float)) and math.isfinite(value) and value >= 0:
                     self._values[key] = float(value)
+
+    def clear(self, *names):
+        with self._lock:
+            for name in names: self._values.pop(name, None)
 
     def snapshot(self):
         with self._lock:
